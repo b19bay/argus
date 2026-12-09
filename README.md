@@ -39,14 +39,14 @@ endpoints; see `.env.example`. Never commit a real key.
 
 ## Web UI
 
-Tidak mau pakai terminal? Jalankan:
+No terminal? Run:
 
 ```bash
 python web/server.py
 ```
 
-Lalu buka http://127.0.0.1:8080/. Tempel ticker atau contract address,
-klik Cek, dan memo muncul di halaman. Detail lengkap di web/README.md.
+Then open http://127.0.0.1:8080/. Paste a ticker or contract address,
+click Check, and the memo appears on the page. Full details in web/README.md.
 
 ## Examples
 

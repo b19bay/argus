@@ -1,102 +1,88 @@
 # Argus Web UI
 
-Satu halaman web untuk Argus: tempel ticker atau contract address (CA),
-klik Cek, memo due-diligence muncul. Tanpa terminal, tanpa private key,
-tanpa seed phrase.
+One web page for Argus: paste a ticker or contract address (CA),
+click Check, and the due-diligence memo appears. No terminal, no private
+key, no seed phrase.
 
-## Menjalankan
+## Running it
 
-Dari root repo:
+From the repo root:
 
 ```
 python web/server.py
 ```
 
-Lalu buka http://127.0.0.1:8080/ di browser.
+Then open http://127.0.0.1:8080/ in a browser.
 
-Opsi:
+Options:
 
 ```
 python web/server.py --host 127.0.0.1 --port 8080
 ```
 
-Server hanya memakai Python stdlib (http.server). Tidak ada dependensi
-baru: requirements.txt tetap stdlib + requests.
+The server uses Python stdlib only (http.server). No new dependencies:
+requirements stay stdlib + requests.
 
-## Alur pakai
+## How to use
 
-1. Ketik ticker (contoh: SOL) atau tempel alamat mint Solana di kolom
-   besar, lalu klik **Cek**. Atau tekan Enter.
-2. Pengecekan berjalan di background dan halaman menampilkan progres
-   (jumlah CoinGecko call + waktu berjalan). Tanpa kunci Analyst, satu
-   memo memakan waktu sekitar 3-5 menit karena rate limit public API
-   (maks 4 call per menit, jeda 15 detik antar call).
-3. Hasil tampil di halaman: kartu token (harga, market cap, FDV, volume
-   24 jam), gauge skor 0-100 + keputusan GO / CAUTION / BLOCK, lima
-   kartu pemeriksaan (mint authority, freeze authority, likuiditas,
-   holder, market), volatilitas 7 hari, kenapa harganya bergerak,
-   likuiditas dan tempat dagang, pemeriksaan mint Solana, konsentrasi
-   holder, perbandingan token sejenis, daftar data yang tidak tersedia
-   beserta alasannya, memo lengkap, dan sumber tiap angka.
-4. Klik **Scout pool baru** untuk melihat pool Solana terbaru dari
-   CoinGecko new_pools. Setiap pool punya tombol **Cek token ini**
-   yang langsung mengisi kolom input dengan alamat mint-nya.
-5. Riwayat di bawah halaman menampilkan memo yang sudah dibuat (baca
-   dari memos/). Klik satu memo untuk membacanya.
+1. Type a ticker (e.g. SOL) or paste a Solana mint address into the
+   large field, then click **Check**. Or press Enter.
+2. The check runs in the background and the page shows progress
+   (CoinGecko call count + elapsed time). Without an Analyst key, one
+   memo takes about 3-5 minutes under the public API rate limit
+   (max 4 calls per minute, 15 seconds between calls).
+3. Results appear on the page: token card (price, market cap, FDV, 24h
+   volume), 0-100 score gauge + GO / CAUTION / BLOCK verdict, five
+   check cards (mint authority, freeze authority, liquidity, holders,
+   market), 7-day volatility, why it moved, liquidity and venues,
+   Solana mint checks, holder concentration, comparable tokens, the
+   list of unavailable data with reasons, the full memo, and the source
+   of every number.
+4. Click **Scout new pools** to see the newest Solana pools from
+   CoinGecko new_pools. Each pool has a **Check this token** button
+   that fills the input with its mint address.
+5. History at the bottom shows the memos already made (read from
+   memos/). Click one to read it.
 
-## Endpoint API
+## API endpoints
 
-- `GET /` : halaman utama.
-- `GET /api/health` : status server, versi, status kunci Analyst,
-  jumlah memo tersimpan, dan apakah ada job yang berjalan.
-- `POST /api/check` : body JSON `{"query": "SOL"}`. Mengembalikan
-  `{"job_id": "...", "status": "running"}`. Satu pengecekan berjalan
-  dalam satu waktu; permintaan kedua mendapat HTTP 409.
-- `GET /api/job/<id>` : status job (`running`, `done`, `error`),
-  jumlah call, dan hasil lengkap saat selesai.
-- `POST /api/scout` : pool Solana terbaru, satu call CoinGecko.
-- `GET /api/history` : daftar memo tersimpan beserta skor dan verdict.
-- `GET /api/memo?file=NAMA.md` : isi satu memo tersimpan. Nama file
-  divalidasi ketat (hanya file .md di dalam memos/).
+- `GET /` : main page.
+- `GET /api/health` : server status, version, Analyst key status,
+  saved memo count, and whether a job is running.
+- `POST /api/check` : JSON body `{"query": "SOL"}`. Returns
+  `{"job_id": "...", "status": "running"}`. One check runs at a time;
+  a second request gets HTTP 409.
+- `GET /api/job/<id>` : job status (`running`, `done`, `error`),
+  call count, and the full result when done.
+- `POST /api/scout` : newest Solana pools, one CoinGecko call.
+- `GET /api/history` : saved memos with score and verdict.
+- `GET /api/memo?file=NAME.md` : contents of one saved memo. File
+  names are validated strictly (only .md files inside memos/).
 
-## Desain
+## Design (v2)
 
-Palet cerah yang sama dengan video demo v3: latar krem #FFF9EF, panel
-putih, aksen teal #0D9488, oranye #EA580C, ungu #7C3AED. Responsif,
-teks besar terbaca. Semua teks UI bebas em dash.
+Premium dark theme: near-black background #0B0D0E, panels #121518 /
+#171B1E, hairline borders, one gold accent #D8A24A, verdict colors
+only where they mean something (GO #34D399, CAUTION #FBBF24,
+BLOCK #F87171). Small-caps section labels, tabular figures, generous
+spacing. No external dependencies, no web fonts. All UI text is
+English and free of em dashes.
 
-## Kejujuran data
+## Data honesty
 
-UI ini menampilkan data yang sama dengan agent CLI, dari fungsi yang
-sama di agent/ (tidak ada duplikasi logika cek atau memo). Data yang
-tidak tersedia ditulis "tidak tersedia" beserta alasannya, tidak
-pernah dikarang. Setiap angka menampilkan sumbernya (CoinGecko atau
-Solana RPC). Status kunci Analyst ditampilkan di header dan di hasil:
-tanpa kunci, holder concentration dan endpoint onchain yang terkunci
-tetap tidak tersedia, dan skor dibatasi 84 (tidak ada GO).
+This UI shows the same data as the CLI agent, from the same functions
+in agent/ (no duplicated check or memo logic). Data that is unavailable
+is written "Unavailable" with its reason, never invented. Every number
+shows its source (CoinGecko or Solana RPC). Analyst key status is shown
+in the header and in results: without a key, holder concentration and
+locked onchain endpoints stay unavailable, and scores are capped at 84
+(no GO).
 
-## Keamanan
+## Security
 
-- Input hanya ticker atau alamat mint publik. UI tidak pernah meminta
-  private key, seed phrase, atau kredensial apa pun.
-- Tidak ada secret yang disimpan atau di-commit. Kunci API (bila ada)
-  hanya dibaca dari environment COINGECKO_API_KEY, seperti agent CLI.
-- Endpoint /api/memo menolak path traversal: nama file harus cocok
-  pola nama file .md dan tetap di dalam memos/.
-
-## Baris untuk ditambahkan ke README utama
-
-Parent: tambahkan bagian berikut ke README.md utama setelah bagian
-Quick start (rename Argus sedang berjalan, jadi tambahkan setelah
-rename selesai):
-
-```
-## Web UI
-
-Tidak mau pakai terminal? Jalankan:
-
-    python web/server.py
-
-Lalu buka http://127.0.0.1:8080/. Tempel ticker atau contract address,
-klik Cek, dan memo muncul di halaman. Detail lengkap di web/README.md.
-```
+- Input is only a ticker or a public mint address. The UI never asks
+  for a private key, seed phrase, or any credential.
+- No secret is stored or committed. An API key (if any) is only read
+  from the environment COINGECKO_API_KEY, like the CLI agent.
+- The /api/memo endpoint rejects path traversal: the file name must
+  match the .md name pattern and stay inside memos/.
