@@ -1,0 +1,12 @@
+file 'f01_title.png'
+duration 1.4
+file 'f09_sol_memo.png'
+duration 1.4
+file 'f12_qtc_term3.png'
+duration 1.4
+file 'f14_qtc_finding.png'
+duration 1.4
+file 'f18_closing.png'
+duration 1.4
+file 'f18_closing.png'
+duration 0.04

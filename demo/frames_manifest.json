@@ -1,0 +1,113 @@
+{
+  "total_s": 170,
+  "frames": [
+    {
+      "file": "f01_title.png",
+      "start_s": 0,
+      "duration_s": 8,
+      "kind": "card"
+    },
+    {
+      "file": "f02_problem_a.png",
+      "start_s": 8,
+      "duration_s": 9,
+      "kind": "card"
+    },
+    {
+      "file": "f03_problem_b.png",
+      "start_s": 17,
+      "duration_s": 8,
+      "kind": "card"
+    },
+    {
+      "file": "f04_demo_intro.png",
+      "start_s": 25,
+      "duration_s": 4,
+      "kind": "card"
+    },
+    {
+      "file": "f05_sol_term1.png",
+      "start_s": 29,
+      "duration_s": 9,
+      "kind": "terminal"
+    },
+    {
+      "file": "f06_sol_term2.png",
+      "start_s": 38,
+      "duration_s": 9,
+      "kind": "terminal"
+    },
+    {
+      "file": "f07_sol_term3.png",
+      "start_s": 47,
+      "duration_s": 9,
+      "kind": "terminal"
+    },
+    {
+      "file": "f08_sol_term4.png",
+      "start_s": 56,
+      "duration_s": 9,
+      "kind": "terminal"
+    },
+    {
+      "file": "f09_sol_memo.png",
+      "start_s": 65,
+      "duration_s": 9,
+      "kind": "card"
+    },
+    {
+      "file": "f10_qtc_term1.png",
+      "start_s": 74,
+      "duration_s": 9,
+      "kind": "terminal"
+    },
+    {
+      "file": "f11_qtc_term2.png",
+      "start_s": 83,
+      "duration_s": 9,
+      "kind": "terminal"
+    },
+    {
+      "file": "f12_qtc_term3.png",
+      "start_s": 92,
+      "duration_s": 9,
+      "kind": "terminal"
+    },
+    {
+      "file": "f13_qtc_term4.png",
+      "start_s": 101,
+      "duration_s": 9,
+      "kind": "terminal"
+    },
+    {
+      "file": "f14_qtc_finding.png",
+      "start_s": 110,
+      "duration_s": 11,
+      "kind": "card"
+    },
+    {
+      "file": "f15_pacing.png",
+      "start_s": 121,
+      "duration_s": 9,
+      "kind": "card"
+    },
+    {
+      "file": "f16_how.png",
+      "start_s": 130,
+      "duration_s": 13,
+      "kind": "card"
+    },
+    {
+      "file": "f17_honesty.png",
+      "start_s": 143,
+      "duration_s": 12,
+      "kind": "card"
+    },
+    {
+      "file": "f18_closing.png",
+      "start_s": 155,
+      "duration_s": 15,
+      "kind": "card"
+    }
+  ]
+}

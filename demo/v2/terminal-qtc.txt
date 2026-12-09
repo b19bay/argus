@@ -1,0 +1,8 @@
+## DECISION: CAUTION - usable but with a named risk in the notes below
+Score: 55 / 100 (raw 55). Bands: 85-100 GO, 55-84 CAUTION, below 55 BLOCK. This memo is research, not financial advice.
+- mint authority LIVE at FvULawNPGBbuwYus74ECaQoV1oH9Tk6XPN7VPN51NYds: supply can still grow
+| Price | $34.5000 | CoinGecko /coins/{id} |
+| Market cap | $13.34M | CoinGecko /coins/{id} |
+| Price change 30d | -45.92% | CoinGecko /coins/{id} market_chart |
+- Supply mismatch: Solana RPC reports 48,868 tokens while CoinGecko reports total supply 5,836,329 (99% apart). Treat supply figures with caution.
+- Mint authority: FvULawNPGBbuwYus74ECaQoV1oH9Tk6XPN7VPN51NYds

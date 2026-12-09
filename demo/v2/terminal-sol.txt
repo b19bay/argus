@@ -1,0 +1,13 @@
+## DECISION: CAUTION - usable but with a named risk in the notes below
+Score: 70 / 100 (raw 70). Bands: 85-100 GO, 55-84 CAUTION, below 55 BLOCK. This memo is research, not financial advice.
+### Authorities (mint + freeze): 30 / 30
+- mint authority renounced (null): supply cannot grow
+| Price | $59.4000 | CoinGecko /coins/{id} |
+| Market cap | $35.28B | CoinGecko /coins/{id} |
+| FDV | $37.96B | CoinGecko /coins/{id} |
+| Volume 24h | $3.88B | CoinGecko /coins/{id} |
+| Price change 30d | -33.39% | CoinGecko /coins/{id} market_chart |
+- Start (30d ago): $89.2111
+- End (now): $59.4274
+- CoinGecko calls made: 8 (cached: 1, rate limit hits: 0)
+- Pacing: max 4 CoinGecko calls per minute, 15 s between calls.

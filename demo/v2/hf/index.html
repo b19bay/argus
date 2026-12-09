@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b0e14;
+        --panel: #111827;
+        --panel2: #1e293b;
+        --ink: #ffffff;
+        --muted: #94a3b8;
+        --accent: #22d3ee;
+        --green: #22c55e;
+        --amber: #f59e0b;
+        --red: #ef4444;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0; width: 1280px; height: 720px;
+        overflow: hidden; background: var(--ground);
+      }
+      #root {
+        width: 100%; height: 100%; position: relative;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+      }
+      section.scene {
+        position: absolute; inset: 0;
+      }
+      .step-label {
+        position: absolute; top: 36px; left: 64px; z-index: 30;
+        font-size: 22px; font-weight: 700; letter-spacing: 0.28em;
+        color: var(--accent); text-transform: uppercase;
+      }
+      .step-label .num { color: var(--ink); }
+      #progress-track {
+        position: absolute; left: 64px; right: 64px; bottom: 28px; z-index: 30;
+        height: 6px; background: #1e293b; border-radius: 3px; overflow: hidden;
+      }
+      #progress-fill { width: 0%; height: 100%; background: var(--accent); border-radius: 3px; }
+      .title-big { font-size: 84px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
+      .subtitle { font-size: 30px; font-weight: 500; color: var(--muted); }
+      .card {
+        background: var(--panel); border: 1px solid #263449; border-radius: 16px;
+        padding: 24px 28px;
+      }
+      .coin { font-size: 40px; font-weight: 800; }
+      .price { font-size: 44px; font-weight: 800; }
+      .sub { font-size: 22px; color: var(--muted); }
+      .mono { font-family: "DejaVu Sans Mono", monospace; }
+      .term {
+        background: #05070b; border: 1px solid #263449; border-radius: 12px;
+        padding: 20px 24px; font-family: "DejaVu Sans Mono", monospace;
+        font-size: 21px; line-height: 1.55; color: #d1fae5;
+      }
+      .term .cmd { color: #4ade80; }
+      .term .amber { color: var(--amber); }
+      .term .white { color: #ffffff; }
+      .term .dim { color: var(--muted); }
+      .chip {
+        display: inline-block; background: var(--panel2); border: 1px solid #334155;
+        border-radius: 999px; padding: 8px 18px; font-size: 20px;
+        font-family: "DejaVu Sans Mono", monospace; color: #bae6fd;
+      }
+      .check-row { display: flex; align-items: center; gap: 18px; }
+      .badge {
+        display: inline-block; border-radius: 999px; padding: 6px 16px;
+        font-size: 20px; font-weight: 700; letter-spacing: 0.08em;
+      }
+      .badge.green { background: rgba(34,197,94,0.16); color: var(--green); border: 1px solid var(--green); }
+      .badge.red { background: rgba(239,68,68,0.16); color: var(--red); border: 1px solid var(--red); }
+      .badge.amber { background: rgba(245,158,11,0.16); color: var(--amber); border: 1px solid var(--amber); }
+      .bar-track { background: #1e293b; border-radius: 6px; overflow: hidden; height: 18px; }
+      .bar-fill { height: 100%; border-radius: 6px; }
+      .hl {
+        position: absolute; border: 3px solid var(--amber); border-radius: 8px;
+        background: rgba(245,158,11,0.08); pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="170" data-width="1280" data-height="720">
+
+      <!-- persistent progress bar -->
+      <div id="progress-holder" class="clip" data-start="0" data-duration="170" data-track-index="0">
+        <div id="progress-track"><div id="progress-fill"></div></div>
+      </div>
+
+      <!-- step labels, one per scene -->
+      <div class="step-label clip" data-start="0" data-duration="20" data-track-index="1" id="label-s1">THE PROBLEM</div>
+      <div class="step-label clip" data-start="20" data-duration="20" data-track-index="1" id="label-s2"><span class="num">STEP 1</span> - INPUT</div>
+      <div class="step-label clip" data-start="40" data-duration="25" data-track-index="1" id="label-s3"><span class="num">STEP 2</span> - AGENT CALLS THE API</div>
+      <div class="step-label clip" data-start="65" data-duration="30" data-track-index="1" id="label-s4"><span class="num">STEP 3</span> - FIVE CHECKS</div>
+      <div class="step-label clip" data-start="95" data-duration="20" data-track-index="1" id="label-s5"><span class="num">STEP 4</span> - SCORE</div>
+      <div class="step-label clip" data-start="115" data-duration="25" data-track-index="1" id="label-s6"><span class="num">STEP 5</span> - THE MEMO</div>
+      <div class="step-label clip" data-start="140" data-duration="30" data-track-index="1" id="label-s7">RUN IT YOURSELF</div>
+
+      <!-- ============ S1 INTRO 0-20 ============ -->
+      <section class="scene clip" data-start="0" data-duration="20" data-track-index="2" id="s1">
+        <svg id="s1-pulse" width="1280" height="720" style="position:absolute;inset:0;opacity:0.55">
+          <polyline id="s1-line" points="0,380 160,340 320,400 480,330 640,390 800,350 960,400 1120,340 1280,380"
+            fill="none" stroke="#22d3ee" stroke-width="3" stroke-dasharray="1370" stroke-dashoffset="1370" />
+        </svg>
+        <div id="s1-title" style="position:absolute;left:64px;top:150px;width:1152px;text-align:center">
+          <div class="title-big">Token Due-Diligence Agent</div>
+          <div class="subtitle" style="margin-top:18px">Long-tail Solana tokens, checked before you trust them.</div>
+        </div>
+        <div id="s1-cards" style="position:absolute;left:64px;right:64px;top:420px;display:flex;gap:24px;justify-content:center">
+          <div class="card s1-card" style="width:340px;text-align:center">
+            <div class="coin">SOL</div>
+            <div class="price" style="color:var(--accent)">$59.40</div>
+            <div class="sub">Solana - mcap $35.28B</div>
+          </div>
+          <div class="card s1-card" style="width:340px;text-align:center">
+            <div class="coin">QTC <span class="badge red" id="s1-q">?</span></div>
+            <div class="price" style="color:var(--accent)">$34.50</div>
+            <div class="sub">Quantus - mcap $13.34M</div>
+          </div>
+          <div class="card s1-card" style="width:340px;text-align:center">
+            <div class="coin">JUP</div>
+            <div class="price" style="color:var(--accent)">$0.20</div>
+            <div class="sub">Jupiter - mcap $663.89M</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ S2 INPUT 20-40 ============ -->
+      <section class="scene clip" data-start="20" data-duration="20" data-track-index="2" id="s2">
+        <div id="s2-input1" class="card" style="position:absolute;left:140px;top:130px;width:1000px">
+          <div class="sub">Type a ticker</div>
+          <div class="mono" style="font-size:52px;margin-top:8px"><span style="color:var(--green)">$&nbsp;</span><span id="s2-type-sol">SOL</span><span id="s2-cursor1" style="color:var(--accent)">_</span></div>
+        </div>
+        <div id="s2-card-sol" class="card" style="position:absolute;left:140px;top:300px;width:480px">
+          <div class="coin">Solana <span class="sub">(SOL)</span></div>
+          <div class="price" style="margin-top:6px">$59.40</div>
+          <div class="sub">mcap $35.28B - FDV $37.96B</div>
+        </div>
+        <div id="s2-input2" class="card" style="position:absolute;left:660px;top:300px;width:480px">
+          <div class="sub">...or paste a mint address</div>
+          <div class="mono" style="font-size:26px;margin-top:14px"><span style="color:var(--green)">$&nbsp;</span><span id="s2-type-addr">Bn9oW3GV...68T8</span><span id="s2-cursor2" style="color:var(--accent)">_</span></div>
+          <div style="margin-top:18px"><span class="coin">Quantus <span class="sub">(QTC)</span></span></div>
+          <div class="price" style="margin-top:6px">$34.50</div>
+          <div class="sub">mcap $13.34M - FDV $201.38M</div>
+        </div>
+      </section>
+
+      <!-- ============ S3 API CALL 40-65 ============ -->
+      <section class="scene clip" data-start="40" data-duration="25" data-track-index="2" id="s3">
+        <div id="s3-flow" style="position:absolute;left:64px;right:64px;top:110px;height:190px">
+          <div id="s3-agent" class="card" style="position:absolute;left:0;top:20px;width:300px;text-align:center">
+            <div style="font-size:28px;font-weight:800">AGENT</div>
+            <div class="sub" style="font-size:20px">token-due-diligence</div>
+          </div>
+          <div id="s3-api" class="card" style="position:absolute;left:426px;top:20px;width:300px;text-align:center;border-color:var(--accent)">
+            <div style="font-size:28px;font-weight:800;color:var(--accent)">COINGECKO API</div>
+            <div class="sub" style="font-size:20px">public, keyless</div>
+          </div>
+          <div id="s3-data" class="card" style="position:absolute;right:0;top:20px;width:300px;text-align:center">
+            <div style="font-size:28px;font-weight:800">DATA BACK</div>
+            <div class="sub" style="font-size:20px">price - history - pools</div>
+          </div>
+          <div id="s3-arrow1" style="position:absolute;left:312px;top:78px;width:102px;height:4px;background:var(--accent)"></div>
+          <div id="s3-arrow2" style="position:absolute;left:738px;top:78px;width:102px;height:4px;background:var(--accent)"></div>
+          <div class="s3-dot-a" style="position:absolute;left:312px;top:70px;width:20px;height:20px;border-radius:50%;background:var(--accent)"></div>
+          <div class="s3-dot-a" style="position:absolute;left:312px;top:70px;width:20px;height:20px;border-radius:50%;background:var(--accent)"></div>
+          <div class="s3-dot-b" style="position:absolute;left:738px;top:70px;width:20px;height:20px;border-radius:50%;background:var(--accent)"></div>
+          <div class="s3-dot-b" style="position:absolute;left:738px;top:70px;width:20px;height:20px;border-radius:50%;background:var(--accent)"></div>
+          <div id="s3-chips" style="position:absolute;left:0;right:0;top:150px;text-align:center">
+            <span class="chip s3-chip">/coins/{id}</span>&nbsp;
+            <span class="chip s3-chip">/coins/{id}/market_chart</span>&nbsp;
+            <span class="chip s3-chip">/coins/markets</span>&nbsp;
+            <span class="chip s3-chip">Solana RPC getAccountInfo</span>
+          </div>
+        </div>
+        <div id="s3-term" class="term" style="position:absolute;left:64px;right:64px;top:340px;height:290px">
+          <div class="cmd" id="s3-prompt">$ python -m agent SOL</div>
+          <div class="amber" id="s3-l1">## DECISION: CAUTION - usable but with a named risk in the notes below</div>
+          <div class="white" id="s3-l2">Score: 70 / 100 (raw 70). Bands: 85-100 GO, 55-84 CAUTION, below 55 BLOCK.</div>
+          <div id="s3-l3">### Authorities (mint + freeze): 30 / 30</div>
+          <div id="s3-l4">- mint authority renounced (null): supply cannot grow</div>
+          <div id="s3-l5">| Price | $59.4000 | CoinGecko /coins/{id} |</div>
+          <div id="s3-l6">| Market cap | $35.28B | CoinGecko /coins/{id} |</div>
+          <div id="s3-l7">| Volume 24h | $3.88B | CoinGecko /coins/{id} |</div>
+          <div id="s3-l8">- CoinGecko calls made: 8 (cached: 1, rate limit hits: 0)</div>
+          <div class="dim" id="s3-note">Real run output, 8 Dec 2026, replayed verbatim</div>
+        </div>
+      </section>
+
+      <!-- ============ S4 CHECKS 65-95 ============ -->
+      <section class="scene clip" data-start="65" data-duration="30" data-track-index="2" id="s4">
+        <div style="position:absolute;left:64px;right:64px;top:100px;display:flex;gap:24px">
+          <div class="card" id="s4-card-a" style="flex:1;height:250px">
+            <div style="font-size:22px;font-weight:700;letter-spacing:0.14em;color:var(--accent)">1 - MINT AUTHORITY</div>
+            <div class="check-row" style="margin-top:26px"><span style="font-size:26px;font-weight:700">SOL</span><span class="badge green" id="s4-sol-mint">RENOUNCED</span><span class="sub">supply cannot grow</span></div>
+            <div class="check-row" style="margin-top:22px"><span style="font-size:26px;font-weight:700">QTC</span><span class="badge red" id="s4-qtc-mint">LIVE</span><span class="sub mono" style="font-size:19px">FvULaw...51NYds</span></div>
+            <div class="sub" style="margin-top:20px">QTC supply can still grow.</div>
+          </div>
+          <div class="card" id="s4-card-b" style="flex:1;height:250px">
+            <div style="font-size:22px;font-weight:700;letter-spacing:0.14em;color:var(--accent)">2 - FREEZE AUTHORITY</div>
+            <div class="check-row" style="margin-top:26px"><span style="font-size:26px;font-weight:700">SOL</span><span class="badge green" id="s4-sol-freeze">RENOUNCED</span><span class="sub">holders cannot be frozen</span></div>
+            <div class="check-row" style="margin-top:22px"><span style="font-size:26px;font-weight:700">QTC</span><span class="badge green" id="s4-qtc-freeze">RENOUNCED</span><span class="sub">holders cannot be frozen</span></div>
+          </div>
+        </div>
+        <div style="position:absolute;left:64px;right:64px;top:374px;display:flex;gap:24px">
+          <div class="card" id="s4-card-c" style="flex:1;height:250px">
+            <div style="font-size:22px;font-weight:700;letter-spacing:0.14em;color:var(--accent)">3 - LIQUIDITY: SOL 30-DAY RANGE</div>
+            <svg id="s4-chart" width="500" height="150" viewBox="0 0 500 150" style="margin-top:8px">
+              <rect id="s4-band" x="60" y="33" width="400" height="61" fill="rgba(34,211,238,0.14)" />
+              <line id="s4-conn" x1="100" y1="34" x2="420" y2="90" stroke="#22d3ee" stroke-width="3" stroke-dasharray="325" stroke-dashoffset="325" />
+              <circle id="s4-dot-start" cx="100" cy="34" r="8" fill="#22d3ee" />
+              <circle id="s4-dot-end" cx="420" cy="90" r="8" fill="#f59e0b" />
+              <text x="350" y="24" fill="#94a3b8" font-size="15">30d high $89.61</text>
+              <text x="60" y="112" fill="#94a3b8" font-size="15">30d low $53.95</text>
+              <text x="112" y="26" fill="#ffffff" font-size="15">start $89.21</text>
+              <text x="330" y="118" fill="#ffffff" font-size="15">end $59.43</text>
+            </svg>
+            <div style="font-size:26px;font-weight:800;color:var(--red)" id="s4-change">-33.39% in 30 days</div>
+          </div>
+          <div class="card" id="s4-card-d" style="flex:1;height:250px">
+            <div style="font-size:22px;font-weight:700;letter-spacing:0.14em;color:var(--accent)">4 - HOLDER CONCENTRATION</div>
+            <div style="margin-top:28px;font-size:44px;font-weight:800" id="s4-unknown">UNKNOWN</div>
+            <div class="bar-track" style="margin-top:16px;width:400px"><div class="bar-fill" id="s4-holder-bar" style="width:0%;background:var(--muted)"></div></div>
+            <div class="sub" style="margin-top:10px">Top 10 holder share: 0 / 15</div>
+            <div style="margin-top:14px;font-size:22px">Not available, not invented.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ S5 SCORE 95-115 ============ -->
+      <section class="scene clip" data-start="95" data-duration="20" data-track-index="2" id="s5">
+        <div id="s5-sol" data-layout-allow-overlap style="position:absolute;inset:0">
+          <svg width="520" height="338" viewBox="0 0 400 260" style="position:absolute;left:40px;top:130px">
+            <path d="M 78.8 260 A 140 140 0 1 1 321.2 260" fill="none" stroke="#1e293b" stroke-width="26" />
+            <path d="M 78.8 260 A 140 140 0 0 1 229.1 53.1" fill="none" stroke="#ef4444" stroke-width="26" opacity="0.55" />
+            <path d="M 229.1 53.1 A 140 140 0 0 1 338.5 169.6" fill="none" stroke="#f59e0b" stroke-width="26" opacity="0.85" />
+            <path d="M 338.5 169.6 A 140 140 0 0 1 321.2 260" fill="none" stroke="#22c55e" stroke-width="26" opacity="0.55" />
+            <line id="s5-needle-sol" x1="200" y1="190" x2="200" y2="65" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+            <circle cx="200" cy="190" r="14" fill="#ffffff" />
+            <text x="200" y="252" fill="#ffffff" font-size="20" text-anchor="middle">0 - 100</text>
+          </svg>
+          <div style="position:absolute;left:600px;top:150px;width:560px">
+            <div style="font-size:30px;font-weight:700">Solana (SOL)</div>
+            <div id="s5-score-sol" style="font-size:96px;font-weight:800;color:var(--amber);line-height:1.05">70 / 100</div>
+            <div style="font-size:34px;font-weight:700;color:var(--amber)">CAUTION</div>
+            <div id="s5-bars-sol" style="margin-top:24px">
+              <div style="font-size:20px;margin-top:10px">Authorities 30 / 30</div><div class="bar-track"><div class="bar-fill" data-w="400" style="width:0;background:var(--green)"></div></div>
+              <div style="font-size:20px;margin-top:10px">Liquidity 10 / 25</div><div class="bar-track"><div class="bar-fill" data-w="160" style="width:0;background:var(--amber)"></div></div>
+              <div style="font-size:20px;margin-top:10px">Holders 0 / 15</div><div class="bar-track"><div class="bar-fill" data-w="0" style="width:0;background:var(--muted)"></div></div>
+              <div style="font-size:20px;margin-top:10px">Activity 15 / 15</div><div class="bar-track"><div class="bar-fill" data-w="400" style="width:0;background:var(--green)"></div></div>
+              <div style="font-size:20px;margin-top:10px">Transparency 15 / 15</div><div class="bar-track"><div class="bar-fill" data-w="400" style="width:0;background:var(--green)"></div></div>
+            </div>
+          </div>
+        </div>
+        <div id="s5-qtc" data-layout-allow-overlap style="position:absolute;inset:0;opacity:0">
+          <svg width="520" height="338" viewBox="0 0 400 260" style="position:absolute;left:40px;top:130px">
+            <path d="M 78.8 260 A 140 140 0 1 1 321.2 260" fill="none" stroke="#1e293b" stroke-width="26" />
+            <path d="M 78.8 260 A 140 140 0 0 1 229.1 53.1" fill="none" stroke="#ef4444" stroke-width="26" opacity="0.55" />
+            <path d="M 229.1 53.1 A 140 140 0 0 1 338.5 169.6" fill="none" stroke="#f59e0b" stroke-width="26" opacity="0.85" />
+            <path d="M 338.5 169.6 A 140 140 0 0 1 321.2 260" fill="none" stroke="#22c55e" stroke-width="26" opacity="0.55" />
+            <line id="s5-needle-qtc" x1="200" y1="190" x2="200" y2="65" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+            <circle cx="200" cy="190" r="14" fill="#ffffff" />
+            <text x="200" y="252" fill="#ffffff" font-size="20" text-anchor="middle">0 - 100</text>
+          </svg>
+          <div style="position:absolute;left:600px;top:150px;width:560px">
+            <div style="font-size:30px;font-weight:700">Quantus (QTC)</div>
+            <div id="s5-score-qtc" style="font-size:96px;font-weight:800;color:var(--amber);line-height:1.05">55 / 100</div>
+            <div style="font-size:34px;font-weight:700;color:var(--amber)">CAUTION - live mint authority</div>
+            <div id="s5-bars-qtc" style="margin-top:24px">
+              <div style="font-size:20px;margin-top:10px">Authorities 15 / 30</div><div class="bar-track"><div class="bar-fill" data-w="200" style="width:0;background:var(--red)"></div></div>
+              <div style="font-size:20px;margin-top:10px">Liquidity 10 / 25</div><div class="bar-track"><div class="bar-fill" data-w="160" style="width:0;background:var(--amber)"></div></div>
+              <div style="font-size:20px;margin-top:10px">Holders 0 / 15</div><div class="bar-track"><div class="bar-fill" data-w="0" style="width:0;background:var(--muted)"></div></div>
+              <div style="font-size:20px;margin-top:10px">Activity 15 / 15</div><div class="bar-track"><div class="bar-fill" data-w="400" style="width:0;background:var(--green)"></div></div>
+              <div style="font-size:20px;margin-top:10px">Transparency 15 / 15</div><div class="bar-track"><div class="bar-fill" data-w="400" style="width:0;background:var(--green)"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ S6 MEMO 115-140 ============ -->
+      <section class="scene clip" data-start="115" data-duration="25" data-track-index="2" id="s6">
+        <img id="s6-memo-sol" src="assets/memo-sol.png" alt="SOL memo, real output" style="position:absolute;inset:0;width:1280px;height:720px" />
+        <img id="s6-memo-qtc" src="assets/memo-qtc.png" alt="QTC memo, real output" style="position:absolute;inset:0;width:1280px;height:720px;opacity:0" />
+        <div id="s6-topbar" style="position:absolute;left:0;right:0;top:0;height:72px;background:var(--ground)"></div>
+        <div class="hl" id="s6-hl1" style="left:28px;top:258px;width:1150px;height:36px;opacity:0"></div>
+        <div class="hl" id="s6-hl2" style="left:28px;top:310px;width:1150px;height:58px;opacity:0"></div>
+        <div class="hl" id="s6-hl3" style="left:28px;top:310px;width:1150px;height:58px;opacity:0"></div>
+        <div class="hl" id="s6-hl4" style="left:28px;top:474px;width:1150px;height:26px;opacity:0"></div>
+      </section>
+
+      <!-- ============ S7 CLOSING 140-170 ============ -->
+      <section class="scene clip" data-start="140" data-duration="30" data-track-index="2" id="s7">
+        <div id="s7-term" class="term" style="position:absolute;left:64px;top:110px;width:1152px;height:230px">
+          <div class="cmd" id="s7-cmd1">$ pip install -r requirements.txt</div>
+          <div class="cmd" id="s7-cmd2">$ python -m agent SOL</div>
+          <div class="amber" id="s7-out">DECISION: CAUTION - Score: 70 / 100</div>
+          <div class="dim" id="s7-note">github.com - public repo - README has setup steps</div>
+        </div>
+        <div style="position:absolute;left:64px;right:64px;top:370px;display:flex;gap:24px">
+          <div class="card" id="s7-card-key" style="flex:1">
+            <div style="font-size:24px;font-weight:700">Next: free demo key</div>
+            <div class="sub" style="margin-top:8px">Unlocks the gated onchain endpoints with no code change. Same memo format, full holder data.</div>
+          </div>
+          <div class="card" id="s7-card-limits" style="flex:1">
+            <div style="font-size:24px;font-weight:700">Honest limits</div>
+            <div class="sub" style="margin-top:8px">Onchain /info, /top_holders, /pools answer HTTP 401 without a key. Unknown holders cap the score at 84.</div>
+          </div>
+        </div>
+        <div id="s7-title" style="position:absolute;left:64px;right:64px;top:540px;text-align:center">
+          <div style="font-size:44px;font-weight:800">Token Due-Diligence Agent</div>
+          <div class="sub" style="margin-top:8px">Data provided by CoinGecko. Research, not financial advice.</div>
+        </div>
+      </section>
+    </div>
+    <script>
+      var tl = gsap.timeline({ paused: true });
+      // progress bar 0-170
+      tl.fromTo("#progress-fill", { width: "0%" }, { width: "100%", duration: 170, ease: "none" }, 0);
+      // S1 intro 0-20
+      tl.fromTo("#s1-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 0.5);
+      tl.fromTo("#s1-line", { strokeDashoffset: 1370 }, { strokeDashoffset: 0, duration: 6, ease: "none" }, 2);
+      tl.fromTo(".s1-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 1.2 }, 4);
+      tl.fromTo("#s1-q", { scale: 0 }, { scale: 1, duration: 0.6, ease: "back.out(2)" }, 12);
+      // S2 input 20-40
+      tl.fromTo("#s2-input1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 20);
+      tl.fromTo("#s2-type-sol", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "steps(3)" }, 21);
+      tl.fromTo("#s2-card-sol", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 23);
+      tl.fromTo("#s2-input2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 28);
+      tl.fromTo("#s2-type-addr", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 2, ease: "steps(14)" }, 29);
+      // S3 api call 40-65
+      tl.fromTo("#s3-agent", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 40);
+      tl.fromTo("#s3-api", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 41);
+      tl.fromTo("#s3-data", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 42);
+      tl.fromTo("#s3-arrow1", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "none", transformOrigin: "left center" }, 43);
+      tl.fromTo("#s3-arrow2", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "none", transformOrigin: "left center" }, 43.6);
+      tl.fromTo(".s3-dot-a", { x: 0, opacity: 0 }, { x: 92, opacity: 1, duration: 1.8, ease: "none", stagger: 0.7 }, 44);
+      tl.to(".s3-dot-a", { opacity: 0, duration: 0.4 }, 46.5);
+      tl.fromTo(".s3-dot-b", { x: 0, opacity: 0 }, { x: 92, opacity: 1, duration: 1.8, ease: "none", stagger: 0.7 }, 46);
+      tl.to(".s3-dot-b", { opacity: 0, duration: 0.4 }, 48.5);
+      tl.fromTo(".s3-chip", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.5 }, 44);
+      tl.fromTo("#s3-term", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 50);
+      tl.fromTo("#s3-prompt", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 52);
+      tl.fromTo("#s3-l1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 53);
+      tl.fromTo("#s3-l2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 54.1);
+      tl.fromTo("#s3-l3", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 55.2);
+      tl.fromTo("#s3-l4", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 56.3);
+      tl.fromTo("#s3-l5", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 57.4);
+      tl.fromTo("#s3-l6", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 58.5);
+      tl.fromTo("#s3-l7", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 59.6);
+      tl.fromTo("#s3-l8", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 60.7);
+      tl.fromTo("#s3-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 62);
+      // S4 checks 65-95
+      tl.fromTo("#s4-card-a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 65);
+      tl.fromTo("#s4-sol-mint", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 66.5);
+      tl.fromTo("#s4-qtc-mint", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 67.5);
+      tl.fromTo("#s4-qtc-mint", { scale: 1 }, { scale: 1.1, duration: 0.4, yoyo: true, repeat: 1, immediateRender: false }, 69);
+      tl.fromTo("#s4-card-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 72);
+      tl.fromTo("#s4-sol-freeze", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 73.5);
+      tl.fromTo("#s4-qtc-freeze", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 74.5);
+      tl.fromTo("#s4-card-c", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 79);
+      tl.fromTo("#s4-band", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 80.5);
+      tl.fromTo("#s4-dot-start", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)", svgOrigin: "100 34" }, 81.5);
+      tl.fromTo("#s4-dot-end", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)", svgOrigin: "420 90" }, 82);
+      tl.fromTo("#s4-conn", { strokeDashoffset: 325 }, { strokeDashoffset: 0, duration: 1.2, ease: "none" }, 82.5);
+      tl.fromTo("#s4-change", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 84);
+      tl.fromTo("#s4-card-d", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 86);
+      tl.fromTo("#s4-unknown", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 87.5);
+      // S5 score 95-115
+      tl.fromTo("#s5-sol", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 95);
+      tl.fromTo("#s5-needle-sol", { attr: { transform: "rotate(-120 200 190)" } }, { attr: { transform: "rotate(48 200 190)" }, duration: 3, ease: "power2.out" }, 96);
+      tl.fromTo("#s5-score-sol", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 99);
+      tl.fromTo("#s5-bars-sol .bar-fill", { width: "0px" }, { width: function(i, el) { return el.getAttribute("data-w") + "px"; }, duration: 0.8, ease: "power2.out", stagger: 0.3 }, 100);
+      tl.fromTo("#s5-qtc", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 105);
+      tl.to("#s5-sol", { opacity: 0, duration: 0.8 }, 105);
+      tl.fromTo("#s5-needle-qtc", { attr: { transform: "rotate(-120 200 190)" } }, { attr: { transform: "rotate(12 200 190)" }, duration: 3, ease: "power2.out" }, 106);
+      tl.fromTo("#s5-score-qtc", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 109);
+      tl.fromTo("#s5-bars-qtc .bar-fill", { width: "0px" }, { width: function(i, el) { return el.getAttribute("data-w") + "px"; }, duration: 0.8, ease: "power2.out", stagger: 0.3 }, 110);
+      // S6 memo 115-140
+      tl.fromTo("#s6-memo-sol", { opacity: 0 }, { opacity: 1, duration: 1 }, 115);
+      tl.fromTo("#s6-hl1", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 118);
+      tl.fromTo("#s6-hl2", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 121);
+      tl.fromTo("#s6-memo-qtc", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 127);
+      tl.to("#s6-memo-sol", { opacity: 0, duration: 0.8 }, 127);
+      tl.to("#s6-hl1", { opacity: 0, duration: 0.5 }, 127);
+      tl.to("#s6-hl2", { opacity: 0, duration: 0.5 }, 127);
+      tl.fromTo("#s6-hl3", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 129);
+      tl.fromTo("#s6-hl4", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 132);
+      // S7 closing 140-170
+      tl.fromTo("#s7-cmd1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 3, ease: "steps(30)" }, 140);
+      tl.fromTo("#s7-cmd2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 3, ease: "steps(20)" }, 146);
+      tl.fromTo("#s7-out", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 151);
+      tl.fromTo("#s7-note", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 152);
+      tl.fromTo("#s7-card-key", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 154);
+      tl.fromTo("#s7-card-limits", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 158);
+      tl.fromTo("#s7-title", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 163);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

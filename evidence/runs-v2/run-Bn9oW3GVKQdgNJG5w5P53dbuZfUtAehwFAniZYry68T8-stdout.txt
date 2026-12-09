@@ -1,0 +1,176 @@
+# Due Diligence Memo: Quantus (QTC)
+
+Input: `Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8` (address)
+Generated: 2026-12-08T06:20:12Z UTC
+
+## DECISION: CAUTION - usable but with a named risk in the notes below
+
+Score: 60 / 100 (raw 60). Bands: 85-100 GO, 55-84 CAUTION, below 55 BLOCK. This memo is research, not financial advice.
+
+## Score breakdown
+
+### Authorities (mint + freeze): 15 / 30
+- mint authority LIVE at FvULawNPGBbuwYus74ECaQoV1oH9Tk6XPN7VPN51NYds: supply can still grow
+- freeze authority renounced (null): holders cannot be frozen
+
+### Liquidity / exit: 15 / 25
+- no onchain reserve data, but 27 tickers on page 1 with median spread 0.60%
+
+### Holder concentration: 0 / 15
+- top 10 holder share unknown
+
+### Market activity: 15 / 15
+- 24h volume $1,577,771
+- 30 day price history available
+- FDV reported
+
+### Transparency: 15 / 15
+- listed on CoinGecko with a coin id
+- homepage or community links listed
+- categories listed
+
+## Market data
+
+| Field | Value | Source |
+| --- | --- | --- |
+| Price | $34.9300 | CoinGecko /coins/{id} |
+| Market cap | $13.52M | CoinGecko /coins/{id} |
+| FDV | $203.89M | CoinGecko /coins/{id} |
+| Volume 24h | $1.58M | CoinGecko /coins/{id} |
+| Price change 24h | -9.34% | CoinGecko /coins/{id} |
+| Price change 7d | +42.59% | CoinGecko /coins/{id} market_chart |
+| Price change 30d | -44.75% | CoinGecko /coins/{id} market_chart |
+| ATH | $186.19 (-81.24%) | CoinGecko /coins/{id} |
+| Circulating supply | 386,887 | CoinGecko /coins/{id} |
+| Total supply | 5,836,328 | CoinGecko /coins/{id} |
+| Max supply | 21,000,000 | CoinGecko /coins/{id} |
+
+## Price history (30 days, CoinGecko /coins/{id}/market_chart)
+
+- Points: 721
+- Start (30d ago): $63.2035
+- End (now): $34.9187
+- 30d high / low: $67.4010 / $23.8097
+- 7d high / low: $67.4010 / $23.8097
+
+## Volatility (7 days, CoinGecko /coins/{id}/ohlc)
+
+- Candles: 42 (4h granularity)
+- Biggest single-day move up: +42.91%
+- Biggest single-day move down: -19.94%
+- Widest daily range: +38.49% (average +10.50%)
+- 7d high / low: $69.2400 / $23.5700
+- Current price sits 24% up the 7 day range
+
+## Why did it move (market context)
+
+- Token 24h / 7d / 30d: -9.34% / +42.59% / -44.75%
+- Category Layer 1 (L1) 24h: -0.86% (volume 24h $70.64B)
+- Whole market 24h: -2.04%; BTC dominance 54.3291973388051%; fear and greed 12 (extreme_fear)
+- Not in today's top 30 gainers or losers.
+- Trending in CoinGecko search today (rank 3).
+- Read: token-specific move: bigger than its category and the market today.
+
+## Onchain liquidity (Solana)
+
+- Total reserve: tidak tersedia.
+  GET /onchain/networks/solana/tokens/{address} returned
+  HTTP 401 in this run.
+- Top pool breakdown: tidak tersedia via public API tanpa kunci.
+  The /tokens/{address}/pools endpoint returned HTTP 401
+  in this run (see evidence/endpoint-verification.md).
+
+## Trading venues (CoinGecko /coins/{id}/tickers)
+
+- Tickers returned: 27 on page 1 (0 trusted green, 7 stale, 9 anomalous)
+- Median bid-ask spread: 0.60%
+- Top venues by volume:
+  - Raydium (CLMM) BN9OW3GVKQDGNJG5W5P53DBUZFUTAEHWFANIZYRY68T8/EPJFWDD5AUFQSSQEM2QN1XZYBAPC8G4WEGGKZWYTDT1V: volume 24h $473.06K, trust tidak tersedia, spread 0.60%
+  - BigONE QTC/USDT: volume 24h $290.36K, trust tidak tersedia, spread 1.27%
+  - Rhea Finance QTC.OMFT.NEAR/17208628F84F5D6AD33F0DA3BBBEB27FFCB398EAC501A31BD6AD2011E36133A1: volume 24h $284.80K, trust tidak tersedia, spread 0.60%
+  - Near Intents QTC.OMFT.NEAR/17208628F84F5D6AD33F0DA3BBBEB27FFCB398EAC501A31BD6AD2011E36133A1: volume 24h $222.58K, trust tidak tersedia, spread 0.60%
+  - Near Intents ETH-0XA0B86991C6218B36C1D19D4A2E9EB0CE3606EB48.OMFT.NEAR/QTC.OMFT.NEAR: volume 24h $84.47K, trust tidak tersedia, spread 0.60%
+  Source: contract lookup
+
+## Solana mint checks (public RPC, independent second source)
+
+Mint: `Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8`
+- Program: classic SPL Token (`TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`)
+- Decimals: 9
+- Supply (raw, RPC): 49038669889060
+- Supply mismatch: Solana RPC reports 49,039 tokens while CoinGecko reports total supply 5,836,328 (99% apart). Treat supply figures with caution.
+- Mint authority: FvULawNPGBbuwYus74ECaQoV1oH9Tk6XPN7VPN51NYds
+- Freeze authority: null (renounced)
+- Token-2022 extensions: not applicable (classic SPL)
+  Source: Solana RPC getAccountInfo, https://api.mainnet-beta.solana.com
+
+## Holder concentration
+
+- Top 10 holder share: tidak tersedia.
+  Reason: RPC getTokenLargestAccounts failed after 3 attempts: HTTP Error 429: Too Many Requests
+- CoinGecko top holders: tidak tersedia via public API tanpa kunci.
+  The /tokens/{address}/top_holders endpoint returned HTTP 401
+  in this run (see evidence/endpoint-verification.md).
+
+## Supply trend (30 days)
+
+- Total supply trend: tidak tersedia (key-gated, see Not available).
+- Circulating supply trend: tidak tersedia (key-gated, see Not available).
+
+## Top traders (CoinGecko onchain top_traders, key-only)
+
+Tidak tersedia: key-gated (see Not available), or the token is not supported (beta, created after 1 Sep 2023 only).
+
+## Pool liquidity events (CoinGecko onchain, key-only)
+
+Tidak tersedia: key-gated (see Not available), or no top pool address from the gated pools probe.
+
+## Comparables (CoinGecko /coins/markets, category solana-ecosystem)
+
+| Token | Price | Market cap | FDV | Volume 24h | 7d | 30d |
+| --- | --- | --- | --- | --- | --- | --- |
+| Solana (SOL) | $59.8300 | $35.53B | $38.22B | $3.63B | -18.47% | -32.69% |
+| Chainlink (LINK) | $7.4300 | $5.70B | $7.43B | $203.32M | -20.52% | -30.71% |
+| Wrapped Bitcoin (WBTC) | $47532.00 | $5.58B | $5.58B | $244.87M | -21.29% | -37.17% |
+
+Stablecoins are excluded from comparables.
+
+## Not available (and why)
+
+- onchain token data: GET /onchain/networks/solana/tokens/Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8 returned HTTP 401
+- supply trend (30 days): total_supply_chart and circulating_supply_chart return HTTP 401 keyless (verified 8 Dec 2026, see API-MAXIMIZATION.md); set COINGECKO_API_KEY to unlock
+- supply breakdown: supply_breakdown returns HTTP 401 keyless (verified 8 Dec 2026, see API-MAXIMIZATION.md); set COINGECKO_API_KEY to unlock
+- gainers/losers context: GET /coins/top_gainers_losers returned HTTP 401
+- megafilter comparables: GET /coins/megafilter returned HTTP 401, falling back to /coins/markets
+- CoinGecko token info: GET /onchain/networks/solana/tokens/Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8/info returned HTTP 401: not available via public API without a key
+- CoinGecko top holders: GET /onchain/networks/solana/tokens/Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8/top_holders returned HTTP 401: not available via public API without a key
+- CoinGecko top pools: GET /onchain/networks/solana/tokens/Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8/pools returned HTTP 401: not available via public API without a key
+- Solana RPC largest accounts: RPC getTokenLargestAccounts failed after 3 attempts: HTTP Error 429: Too Many Requests
+
+## Sources (endpoint + fetch time UTC)
+
+- GET /coins/solana/contract/Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8 - HTTP 200 - 2026-12-08T06:16:38Z
+- GET /onchain/networks/solana/tokens/Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8 - HTTP 401 - 2026-12-08T06:16:52Z
+- GET /coins/quantus/market_chart?vs_currency=usd&days=30 - HTTP 200 - 2026-12-08T06:17:07Z
+- GET /coins/quantus/ohlc?vs_currency=usd&days=7 - HTTP 200 - 2026-12-08T06:17:22Z
+- GET /coins/categories - HTTP 200 - 2026-12-08T06:17:37Z
+- GET /global - HTTP 200 - 2026-12-08T06:17:52Z
+- GET /coins/top_gainers_losers?duration=24h - HTTP 401 - 2026-12-08T06:18:07Z
+- GET /search/trending - HTTP 200 - 2026-12-08T06:18:22Z
+- GET /coins/megafilter?category=layer-1 - HTTP 401 - 2026-12-08T06:18:38Z
+- GET /coins/markets?category=solana-ecosystem - HTTP 200 - 2026-12-08T06:18:52Z
+- GET /onchain/networks/solana/tokens/Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8/info - HTTP 401 - 2026-12-08T06:19:07Z
+- GET /onchain/networks/solana/tokens/Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8/top_holders - HTTP 401 - 2026-12-08T06:19:23Z
+- GET /onchain/networks/solana/tokens/Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8/pools - HTTP 401 - 2026-12-08T06:19:37Z
+- Solana RPC https://api.mainnet-beta.solana.com - getAccountInfo + getTokenLargestAccounts
+
+## Call budget this run
+
+- CoinGecko calls made: 13 (cached: 0, rate limit hits: 0)
+- Solana RPC calls made: 4 (failed: 3)
+- Pacing: max 4 CoinGecko calls per minute, 15 s between calls.
+
+Data provided by CoinGecko.
+
+Disclaimer: this memo is automated research for a hackathon demo. It is not financial advice, not an offer to buy or sell, and the score is only as good as the public data it could fetch. Verify everything independently before any decision.
+

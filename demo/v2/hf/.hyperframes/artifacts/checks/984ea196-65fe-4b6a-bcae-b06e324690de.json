@@ -1,0 +1,794 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s4-qtc-mint\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s4-qtc-mint",
+        "dataAttributes": {},
+        "sourceFile": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v2/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 67.5s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 323 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v2/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 15 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v2/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"progress-holder\"> is a timeline element that contains nested <div id=\"progress-track\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#progress-holder",
+        "dataAttributes": {},
+        "sourceFile": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v2/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"progress-holder\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s1\"> is a timeline element that contains nested <svg id=\"s1-pulse\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s1",
+        "dataAttributes": {},
+        "sourceFile": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v2/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s2\"> is a timeline element that contains nested <div id=\"s2-input1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s2",
+        "dataAttributes": {},
+        "sourceFile": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v2/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s3\"> is a timeline element that contains nested <div id=\"s3-flow\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s3",
+        "dataAttributes": {},
+        "sourceFile": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v2/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s4\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s4",
+        "dataAttributes": {},
+        "sourceFile": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v2/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s5\"> is a timeline element that contains nested <div id=\"s5-sol\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s5",
+        "dataAttributes": {},
+        "sourceFile": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v2/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s5\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s6\"> is a timeline element that contains nested <img id=\"s6-memo-sol\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s6",
+        "dataAttributes": {},
+        "sourceFile": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v2/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s6\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"s7\"> is a timeline element that contains nested <div id=\"s7-term\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s7",
+        "dataAttributes": {},
+        "sourceFile": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v2/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"s7\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 0,
+    "infoCount": 9,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 47.222,
+        "selector": "#s3-api > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 563.23,
+          "top": 223,
+          "right": 716.77,
+          "bottom": 249,
+          "width": 153.53,
+          "height": 26
+        },
+        "containerSelector": "#s3-chips > span:nth-of-type(2)",
+        "text": "public, keyless",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.3,
+        "lifetime": {
+          "start": 40,
+          "end": 65
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 563.23,
+          "y": 223,
+          "width": 153.53,
+          "height": 26
+        },
+        "firstSeen": 47.222,
+        "lastSeen": 47.222,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.222
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 122.778,
+        "selector": "#label-s6",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 176.41,
+          "top": 36,
+          "right": 385.89,
+          "bottom": 62,
+          "width": 209.48,
+          "height": 26
+        },
+        "containerSelector": "#s6-memo-sol",
+        "text": "- THE MEMO",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 115,
+          "end": 140
+        },
+        "dataAttributes": {
+          "data-start": "115",
+          "data-duration": "25",
+          "data-track-index": "1"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 176.41,
+          "y": 36,
+          "width": 209.48,
+          "height": 26
+        },
+        "firstSeen": 122.778,
+        "lastSeen": 122.778,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          122.778
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 122.778,
+        "selector": "#label-s6 > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 64,
+          "top": 36,
+          "right": 176.41,
+          "bottom": 62,
+          "width": 112.41,
+          "height": 26
+        },
+        "containerSelector": "#s6-memo-sol",
+        "text": "STEP 5",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 115,
+          "end": 140
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 64,
+          "y": 36,
+          "width": 112.41,
+          "height": 26
+        },
+        "firstSeen": 122.778,
+        "lastSeen": 122.778,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          122.778
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 103.889,
+        "selector": "#s5-needle-sol",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 213.03,
+          "top": 626.95,
+          "right": 333.79,
+          "bottom": 735.68,
+          "width": 120.76,
+          "height": 108.73
+        },
+        "containerSelector": "#s5-sol > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 40,
+          "top": 130,
+          "right": 560,
+          "bottom": 650,
+          "width": 520,
+          "height": 520
+        },
+        "overflow": {
+          "bottom": 85.68
+        },
+        "dataAttributes": {
+          "data-svg-origin": "91.7471098238887 2.5004923369767056"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 213.03,
+          "y": 626.95,
+          "width": 120.76,
+          "height": 108.73
+        },
+        "firstSeen": 103.889,
+        "lastSeen": 103.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          103.889
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 105.419,
+        "selector": "#s5-sol > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 256.82,
+          "top": 523.9,
+          "right": 343.18,
+          "bottom": 555.1,
+          "width": 86.36,
+          "height": 31.2
+        },
+        "containerSelector": "#s5-qtc > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "text": "0 - 100",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 256.82,
+          "y": 523.9,
+          "width": 86.36,
+          "height": 31.2
+        },
+        "firstSeen": 105.419,
+        "lastSeen": 105.419,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          105.419
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 105.419,
+        "selector": "#s5-sol > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 600,
+          "top": 150,
+          "right": 789.14,
+          "bottom": 186,
+          "width": 189.14,
+          "height": 36
+        },
+        "containerSelector": "#s5-qtc > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "Solana (SOL)",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 600,
+          "y": 150,
+          "width": 189.14,
+          "height": 36
+        },
+        "firstSeen": 105.419,
+        "lastSeen": 105.419,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          105.419
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 105.419,
+        "selector": "#s5-sol > div:nth-of-type(1) > div:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 600,
+          "top": 286.8,
+          "right": 758.19,
+          "bottom": 327.8,
+          "width": 158.19,
+          "height": 41
+        },
+        "containerSelector": "#s5-qtc > div:nth-of-type(1) > div:nth-of-type(3)",
+        "text": "CAUTION",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 600,
+          "y": 286.8,
+          "width": 158.19,
+          "height": 41
+        },
+        "firstSeen": 105.419,
+        "lastSeen": 105.419,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          105.419
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 105.419,
+        "selector": "#s5-bars-sol > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 600,
+          "top": 351.8,
+          "right": 776.19,
+          "bottom": 375.8,
+          "width": 176.19,
+          "height": 24
+        },
+        "containerSelector": "#s5-bars-qtc > div:nth-of-type(1)",
+        "text": "Authorities 30 / 30",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 600,
+          "y": 351.8,
+          "width": 176.19,
+          "height": 24
+        },
+        "firstSeen": 105.419,
+        "lastSeen": 105.419,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          105.419
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 105.419,
+        "selector": "#s5-bars-sol > div:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 600,
+          "top": 403.8,
+          "right": 749.23,
+          "bottom": 427.8,
+          "width": 149.23,
+          "height": 24
+        },
+        "containerSelector": "#s5-bars-qtc > div:nth-of-type(3)",
+        "text": "Liquidity 10 / 25",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 600,
+          "y": 403.8,
+          "width": 149.23,
+          "height": 24
+        },
+        "firstSeen": 105.419,
+        "lastSeen": 105.419,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          105.419
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 105.419,
+        "selector": "#s5-bars-sol > div:nth-of-type(5)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 600,
+          "top": 455.8,
+          "right": 730.39,
+          "bottom": 479.8,
+          "width": 130.39,
+          "height": 24
+        },
+        "containerSelector": "#s5-bars-qtc > div:nth-of-type(5)",
+        "text": "Holders 0 / 15",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 600,
+          "y": 455.8,
+          "width": 130.39,
+          "height": 24
+        },
+        "firstSeen": 105.419,
+        "lastSeen": 105.419,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          105.419
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 105.419,
+        "selector": "#s5-bars-sol > div:nth-of-type(7)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 600,
+          "top": 507.8,
+          "right": 734.95,
+          "bottom": 531.8,
+          "width": 134.95,
+          "height": 24
+        },
+        "containerSelector": "#s5-bars-qtc > div:nth-of-type(7)",
+        "text": "Activity 15 / 15",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 600,
+          "y": 507.8,
+          "width": 134.95,
+          "height": 24
+        },
+        "firstSeen": 105.419,
+        "lastSeen": 105.419,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          105.419
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 105.419,
+        "selector": "#s5-bars-sol > div:nth-of-type(9)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 600,
+          "top": 559.8,
+          "right": 793.63,
+          "bottom": 583.8,
+          "width": 193.63,
+          "height": 24
+        },
+        "containerSelector": "#s5-bars-qtc > div:nth-of-type(9)",
+        "text": "Transparency 15 / 15",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 600,
+          "y": 559.8,
+          "width": 193.63,
+          "height": 24
+        },
+        "firstSeen": 105.419,
+        "lastSeen": 105.419,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          105.419
+        ]
+      }
+    ],
+    "duration": 170,
+    "samples": [
+      9.444,
+      28.333,
+      47.222,
+      66.111,
+      85,
+      103.889,
+      122.778,
+      141.667,
+      160.556
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 12,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      9.444,
+      47.222,
+      85,
+      122.778,
+      160.556
+    ],
+    "checked": 58,
+    "passed": 58
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 170 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 19 px (2.6% of the 720 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"30d high $89.61\" at 15 px: set reading text to at least 19 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "30d high $89.61",
+        "selector": "#s4-chart > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 153,
+          "y": 456.47,
+          "width": 114.09,
+          "height": 19
+        },
+        "time": 79.182,
+        "times": [
+          79.182,
+          79.182,
+          79.182,
+          79.182
+        ],
+        "fontPx": 15,
+        "floorPx": 19,
+        "seconds": 15.893,
+        "elements": [
+          {
+            "selector": "#s4-chart > text:nth-of-type(1)",
+            "text": "30d high $89.61",
+            "fontPx": 15,
+            "time": 79.182,
+            "seconds": 15.893
+          },
+          {
+            "selector": "#s4-chart > text:nth-of-type(2)",
+            "text": "30d low $53.95",
+            "fontPx": 15,
+            "time": 79.182,
+            "seconds": 15.893
+          },
+          {
+            "selector": "#s4-chart > text:nth-of-type(3)",
+            "text": "start $89.21",
+            "fontPx": 15,
+            "time": 79.182,
+            "seconds": 15.893
+          },
+          {
+            "selector": "#s4-chart > text:nth-of-type(4)",
+            "text": "end $59.43",
+            "fontPx": 15,
+            "time": 79.182,
+            "seconds": 15.893
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.2839999999999989,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

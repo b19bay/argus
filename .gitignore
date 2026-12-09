@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.log
+.DS_Store
+node_modules/
+*.mp4
+*.wav
+*.mp3
+demo/v2/frames/
+demo/v2/vo/
+demo/v3/frames/
+demo/v3/snaps/
+demo/v3/snaps2/
+demo/v3/vo/

@@ -1,0 +1,48 @@
+# Newest Solana pools (CoinGecko /onchain/networks/solana/new_pools)
+
+Fetched: 2026-12-08T06:20:26Z UTC, HTTP 200
+
+- GCR / SOL
+  pool: 8GEpDyJDYYbK89HSCT8WMnbk3ERYSZ6TkXz2MFh5gdS1
+  created: 2026-12-08T06:19:01Z
+  base token: GCR AhbQ23fdX358Xr2QZ35kEtvALdxUEygaENEQhP2bpump
+  price: $7.621034218568439e-06, FDV: $7621.034219, reserve: $3765.8447, volume 24h: $2429.4563372844
+  buys/sells 24h: 10/7, buyers/sellers: 10/5
+  community suspicious reports: None
+  Run a full memo on it: python -m agent AhbQ23fdX358Xr2QZ35kEtvALdxUEygaENEQhP2bpump
+
+- GTA$$$$AA / SOL
+  pool: C7XTQssgBk5q7yU5ECsqQuX8QgR4poESXyBsJHdPLJTZ
+  created: 2026-12-08T06:18:54Z
+  base token: GTA$$$$AA 56LY1yhk2PCy8a26rxR7dF2AHPycPvGNAtLU5qkipump
+  price: $9.731419501797416e-07, FDV: $1783.9601386, reserve: $778.5946, volume 24h: $46.3196795922
+  buys/sells 24h: 6/6, buyers/sellers: 6/1
+  community suspicious reports: None
+  Run a full memo on it: python -m agent 56LY1yhk2PCy8a26rxR7dF2AHPycPvGNAtLU5qkipump
+
+- YI / YELLOW
+  pool: HZFPBSKKLWrgpdR7SBLwW1vvVVqX5d7hgvm5ZqAVkQWD
+  created: 2026-12-08T06:18:52Z
+  base token: YI JCRCqjApocA9Uri39StPzy1vVDtaAYDbwoaexaj2pump
+  price: $7.560549021546496e-07, FDV: $756.0549022, reserve: $599.627142898852, volume 24h: $0.0567193293
+  buys/sells 24h: 1/0, buyers/sellers: 1/0
+  community suspicious reports: None
+  Run a full memo on it: python -m agent JCRCqjApocA9Uri39StPzy1vVDtaAYDbwoaexaj2pump
+
+- Peace / SOL
+  pool: 9YSSuRshK4fq2BvH3n36B3oQ2SdZf67r33zwr9kjqiow
+  created: 2026-12-08T06:18:50Z
+  base token: Peace 48n1VUKSJVnGzgMByT2U5jLksfygfKVLVkBrpUXbpump
+  price: $2.1851216574253704e-06, FDV: $2185.121657, reserve: $1698.4145, volume 24h: $701.8105468537
+  buys/sells 24h: 10/4, buyers/sellers: 8/2
+  community suspicious reports: None
+  Run a full memo on it: python -m agent 48n1VUKSJVnGzgMByT2U5jLksfygfKVLVkBrpUXbpump
+
+- -_- / SOL
+  pool: FMWkE2yLdBwsWEujo9hpBeuGHjpaaGAQrjHetm8ka51H
+  created: 2026-12-08T06:18:50Z
+  base token: -_- CUSirs4FfGZsCwAjxHv14pNmswYbUULuZNLLtbg3xAtG
+  price: $6.307592963095903e-06, FDV: $6315.975209, reserve: $11817.7885, volume 24h: $427.2489177454
+  buys/sells 24h: 17/4, buyers/sellers: 17/4
+  community suspicious reports: None
+  Run a full memo on it: python -m agent CUSirs4FfGZsCwAjxHv14pNmswYbUULuZNLLtbg3xAtG

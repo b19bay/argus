@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #FFF9EF;
+        --panel: #FFFFFF;
+        --ink: #17233B;
+        --muted: #5B6B7F;
+        --line: #E7DCC3;
+        --teal: #0D9488;
+        --orange: #EA580C;
+        --purple: #7C3AED;
+        --green: #16A34A;
+        --amber: #D97706;
+        --red: #DC2626;
+        --blue: #2563EB;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0; width: 1280px; height: 720px;
+        overflow: hidden; background: var(--bg);
+      }
+      #root {
+        width: 100%; height: 100%; position: relative;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 12% 8%, rgba(13,148,136,0.10) 0 90px, transparent 91px),
+          radial-gradient(circle at 88% 12%, rgba(249,115,22,0.10) 0 110px, transparent 111px),
+          radial-gradient(circle at 92% 88%, rgba(124,58,237,0.10) 0 100px, transparent 101px),
+          var(--bg);
+      }
+      section.scene { position: absolute; inset: 0; }
+      .step-label {
+        position: absolute; top: 30px; left: 64px; z-index: 30;
+        font-size: 22px; font-weight: 800; letter-spacing: 0.26em;
+        color: var(--teal); text-transform: uppercase;
+        background: rgba(255,255,255,0.85); padding: 6px 14px; border-radius: 999px;
+        border: 2px solid var(--teal);
+      }
+      .step-label .num { color: var(--orange); }
+      #progress-track {
+        position: absolute; left: 64px; right: 64px; bottom: 24px; z-index: 30;
+        height: 8px; background: #EADFC8; border-radius: 4px; overflow: hidden;
+      }
+      #progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--teal), var(--orange)); border-radius: 4px; }
+      .title-big { font-size: 78px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); }
+      .subtitle { font-size: 30px; font-weight: 500; color: var(--muted); }
+      .card {
+        background: var(--panel); border: 2px solid var(--line); border-radius: 18px;
+        padding: 22px 26px; box-shadow: 0 6px 18px rgba(23,35,59,0.08);
+      }
+      .coin { font-size: 38px; font-weight: 800; color: var(--ink); }
+      .price { font-size: 46px; font-weight: 800; }
+      .sub { font-size: 22px; color: var(--muted); }
+      .mono { font-family: "DejaVu Sans Mono", monospace; }
+      .term {
+        background: #17233B; border-radius: 14px;
+        padding: 20px 24px; font-family: "DejaVu Sans Mono", monospace;
+        font-size: 21px; line-height: 1.55; color: #E6F4F1;
+      }
+      .term .cmd { color: #5EEAD4; }
+      .term .amber { color: #FBBF24; }
+      .term .white { color: #ffffff; }
+      .term .dim { color: #94A3B8; }
+      .chip {
+        display: inline-block; background: #FFF1E0; border: 2px solid var(--orange);
+        border-radius: 999px; padding: 8px 18px; font-size: 20px;
+        font-family: "DejaVu Sans Mono", monospace; color: #9A3412; font-weight: 700;
+      }
+      .check-row { display: flex; align-items: center; gap: 16px; }
+      .badge {
+        display: inline-block; border-radius: 999px; padding: 6px 16px;
+        font-size: 20px; font-weight: 800; letter-spacing: 0.06em;
+      }
+      .badge.green { background: #DCFCE7; color: #15803D; border: 2px solid var(--green); }
+      .badge.red { background: #FEE2E2; color: #B91C1C; border: 2px solid var(--red); }
+      .badge.amber { background: #FEF3C7; color: #92400E; border: 2px solid var(--amber); }
+      .badge.teal { background: #CCFBF1; color: #0F766E; border: 2px solid var(--teal); }
+      .badge.purple { background: #EDE9FE; color: #5B21B6; border: 2px solid var(--purple); }
+      .bar-track { background: #EFE7D3; border-radius: 8px; overflow: hidden; height: 20px; }
+      .bar-fill { height: 100%; border-radius: 8px; }
+      .kicker { font-size: 22px; font-weight: 800; letter-spacing: 0.14em; }
+      .big-num { font-size: 54px; font-weight: 800; line-height: 1.05; }
+      .hl { position: absolute; border: 4px solid var(--orange); border-radius: 10px; background: rgba(249,115,22,0.08); pointer-events: none; }
+      table.comp { border-collapse: collapse; width: 100%; }
+      table.comp th { font-size: 20px; color: var(--muted); text-align: left; padding: 10px 14px; border-bottom: 3px solid var(--teal); }
+      table.comp td { font-size: 26px; font-weight: 700; padding: 14px; border-bottom: 2px solid var(--line); }
+      table.comp tr.hl-row td { background: #FFF1E0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="177.5" data-width="1280" data-height="720">
+
+      <div id="progress-holder" class="clip" data-start="0" data-duration="177.5" data-track-index="0">
+        <div id="progress-track"><div id="progress-fill"></div></div>
+      </div>
+
+      <div class="step-label clip" data-start="0" data-duration="18.9" data-track-index="1" id="label-s1">THE PROBLEM</div>
+      <div class="step-label clip" data-start="18.9" data-duration="16.6" data-track-index="1" id="label-s2"><span class="num">STEP 1</span> - INPUT</div>
+      <div class="step-label clip" data-start="35.5" data-duration="24.6" data-track-index="1" id="label-s3"><span class="num">STEP 2</span> - SAFETY CHECKS</div>
+      <div class="step-label clip" data-start="60.1" data-duration="17.8" data-track-index="1" id="label-s4"><span class="num">STEP 3</span> - MARKET DATA</div>
+      <div class="step-label clip" data-start="77.9" data-duration="15.7" data-track-index="1" id="label-s5"><span class="num">STEP 4</span> - LIQUIDITY AND VENUES</div>
+      <div class="step-label clip" data-start="93.6" data-duration="13.4" data-track-index="1" id="label-s6"><span class="num">STEP 5</span> - 7 DAY VOLATILITY</div>
+      <div class="step-label clip" data-start="107" data-duration="13.7" data-track-index="1" id="label-s7"><span class="num">STEP 6</span> - WHY DID IT MOVE</div>
+      <div class="step-label clip" data-start="120.7" data-duration="12.7" data-track-index="1" id="label-s8"><span class="num">STEP 7</span> - COMPARABLES</div>
+      <div class="step-label clip" data-start="133.4" data-duration="14.9" data-track-index="1" id="label-s9"><span class="num">STEP 8</span> - SCOUT NEW POOLS</div>
+      <div class="step-label clip" data-start="148.3" data-duration="29.2" data-track-index="1" id="label-s10"><span class="num">STEP 9</span> - SCORE AND MEMO</div>
+
+      <!-- ============ S1 INTRO 0-18.9 ============ -->
+      <section class="scene clip" data-start="0" data-duration="18.9" data-track-index="2" id="s1">
+        <svg id="s1-pulse" width="1280" height="720" style="position:absolute;inset:0;opacity:0.8">
+          <polyline id="s1-line" points="0,360 160,300 320,380 480,290 640,370 800,310 960,380 1120,300 1280,360"
+            fill="none" stroke="#0D9488" stroke-width="5" stroke-dasharray="1400" stroke-dashoffset="1400" />
+          <polyline id="s1-line2" points="0,420 160,400 320,440 480,390 640,430 800,400 960,440 1120,390 1280,420"
+            fill="none" stroke="#F97316" stroke-width="4" stroke-dasharray="1400" stroke-dashoffset="1400" opacity="0.7" />
+        </svg>
+        <div id="s1-title" style="position:absolute;left:64px;top:120px;width:1152px;text-align:center">
+          <div class="title-big">Argus</div>
+          <div class="subtitle" style="margin-top:16px">The hundred-eyed watcher of Solana tokens.</div>
+        </div>
+        <div id="s1-cards" style="position:absolute;left:64px;right:64px;top:400px;display:flex;gap:24px;justify-content:center">
+          <div class="card s1-card" style="width:340px;text-align:center;border-top:8px solid var(--purple)">
+            <div class="coin">SOL</div>
+            <div class="price" style="color:var(--purple)">$59.86</div>
+            <div class="sub">Solana - mcap $35.55B</div>
+          </div>
+          <div class="card s1-card" style="width:340px;text-align:center;border-top:8px solid var(--orange)">
+            <div class="coin">QTC <span class="badge red" id="s1-q">?</span></div>
+            <div class="price" style="color:var(--orange)">$34.93</div>
+            <div class="sub">Quantus - mcap $13.52M</div>
+          </div>
+          <div class="card s1-card" style="width:340px;text-align:center;border-top:8px solid var(--teal)">
+            <div class="coin">BONK</div>
+            <div class="price" style="color:var(--teal);font-size:38px">$0.00000195</div>
+            <div class="sub">Bonk - mcap $171.08M</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ S2 INPUT 18.9-35.5 ============ -->
+      <section class="scene clip" data-start="18.9" data-duration="16.6" data-track-index="2" id="s2">
+        <div id="s2-input1" class="card" style="position:absolute;left:140px;top:120px;width:1000px;border-left:8px solid var(--teal)">
+          <div class="sub">Type a ticker</div>
+          <div class="mono" style="font-size:52px;margin-top:8px;color:var(--ink)"><span style="color:var(--teal)">$&nbsp;</span><span id="s2-type-sol">SOL</span><span id="s2-cursor1" style="color:var(--orange)">_</span></div>
+        </div>
+        <div id="s2-card-sol" class="card" style="position:absolute;left:140px;top:300px;width:480px;border-top:8px solid var(--purple)">
+          <div class="coin">Solana <span class="sub">(SOL)</span></div>
+          <div class="price" style="margin-top:6px;color:var(--purple)">$59.86</div>
+          <div class="sub">mcap $35.55B - FDV $38.24B</div>
+        </div>
+        <div id="s2-input2" class="card" style="position:absolute;left:660px;top:300px;width:480px;border-top:8px solid var(--orange)">
+          <div class="sub">...or paste a mint address</div>
+          <div class="mono" style="font-size:25px;margin-top:14px;color:var(--ink)"><span style="color:var(--teal)">$&nbsp;</span><span id="s2-type-addr">Bn9oW3GV...68T8</span><span id="s2-cursor2" style="color:var(--orange)">_</span></div>
+          <div style="margin-top:18px"><span class="coin">Quantus <span class="sub">(QTC)</span></span></div>
+          <div class="price" style="margin-top:6px;color:var(--orange)">$34.93</div>
+          <div class="sub">mcap $13.52M - FDV $203.89M</div>
+        </div>
+      </section>
+
+      <!-- ============ S3 SAFETY CHECKS 35.5-60.1 ============ -->
+      <section class="scene clip" data-start="35.5" data-duration="24.6" data-track-index="2" id="s3">
+        <div style="position:absolute;left:64px;right:64px;top:96px;display:flex;gap:24px">
+          <div class="card" id="s3-card-a" style="flex:1;height:252px;border-top:8px solid var(--green)">
+            <div class="kicker" style="color:var(--teal)">1 - MINT AUTHORITY</div>
+            <div class="check-row" style="margin-top:24px"><span style="font-size:26px;font-weight:800">SOL</span><span class="badge green" id="s3-sol-mint">RENOUNCED</span><span class="sub">supply cannot grow</span></div>
+            <div class="check-row" style="margin-top:20px"><span style="font-size:26px;font-weight:800">QTC</span><span class="badge red" id="s3-qtc-mint">LIVE</span><span class="sub mono" style="font-size:19px">FvULaw...51NYds</span></div>
+            <div class="sub" style="margin-top:18px">QTC supply can still grow.</div>
+          </div>
+          <div class="card" id="s3-card-b" style="flex:1;height:252px;border-top:8px solid var(--green)">
+            <div class="kicker" style="color:var(--teal)">2 - FREEZE AUTHORITY</div>
+            <div class="check-row" style="margin-top:24px"><span style="font-size:26px;font-weight:800">SOL</span><span class="badge green" id="s3-sol-freeze">RENOUNCED</span><span class="sub">holders cannot be frozen</span></div>
+            <div class="check-row" style="margin-top:20px"><span style="font-size:26px;font-weight:800">QTC</span><span class="badge green" id="s3-qtc-freeze">RENOUNCED</span><span class="sub">holders cannot be frozen</span></div>
+            <div class="sub" style="margin-top:18px">No freeze trap on either token.</div>
+          </div>
+        </div>
+        <div style="position:absolute;left:64px;right:64px;top:360px;display:flex;gap:24px">
+          <div class="card" id="s3-card-c" style="flex:1;height:280px;border-top:8px solid var(--red)">
+            <div class="kicker" style="color:var(--red)">3 - SUPPLY MISMATCH: QTC</div>
+            <div style="margin-top:12px;font-size:22px;font-weight:700">Solana RPC supply: <span style="color:var(--red)">49,039</span></div>
+            <div class="bar-track" style="margin-top:8px"><div class="bar-fill" id="s3-bar-rpc" style="width:0%;background:var(--red)"></div></div>
+            <div style="margin-top:10px;font-size:22px;font-weight:700">CoinGecko total supply: <span style="color:var(--ink)">5,836,328</span></div>
+            <div class="bar-track" style="margin-top:8px"><div class="bar-fill" id="s3-bar-cg" style="width:0%;background:var(--teal)"></div></div>
+            <div style="margin-top:10px;font-size:32px;font-weight:800;color:var(--red)" id="s3-mismatch">99% apart</div><div class="sub">Treat supply figures with caution.</div>
+          </div>
+          <div class="card" id="s3-card-d" style="flex:1;height:280px;border-top:8px solid var(--amber)">
+            <div class="kicker" style="color:var(--amber)">4 - HOLDER CONCENTRATION</div>
+            <div style="margin-top:24px;font-size:46px;font-weight:800;color:var(--ink)" id="s3-unknown">UNKNOWN</div>
+            <div class="bar-track" style="margin-top:16px;width:420px"><div class="bar-fill" id="s3-holder-bar" style="width:0%;background:var(--muted)"></div></div>
+            <div class="sub" style="margin-top:10px">Top 10 holder share: 0 / 15</div>
+            <div style="margin-top:12px;font-size:22px;font-weight:700">Not available, not invented.</div>
+            <div class="sub" style="margin-top:6px">RPC rate limited; CoinGecko holders need a key.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ S4 MARKET DATA 60.1-77.9 ============ -->
+      <section class="scene clip" data-start="60.1" data-duration="17.8" data-track-index="2" id="s4">
+        <div style="position:absolute;left:64px;right:64px;top:100px;display:flex;gap:24px">
+          <div class="card" id="s4-card-sol" style="flex:1;height:500px;border-top:8px solid var(--purple)">
+            <div class="coin">Solana (SOL)</div>
+            <div class="price" style="color:var(--purple);margin-top:8px">$59.86</div>
+            <div style="font-size:26px;font-weight:700;color:var(--red);margin-top:4px">24h -2.90%</div>
+            <div style="margin-top:22px;font-size:24px;line-height:1.7">
+              <div>Market cap <b>$35.55B</b></div>
+              <div>FDV <b>$38.24B</b></div>
+              <div>Volume 24h <b>$3.91B</b></div>
+              <div>7d <b>-18.57%</b> - 30d <b>-32.96%</b></div>
+            </div>
+            <div class="bar-track" style="margin-top:20px"><div class="bar-fill" id="s4-bar-sol" style="width:0%;background:var(--purple)"></div></div>
+            <div class="sub" style="margin-top:8px">Volume bar, log scale</div>
+          </div>
+          <div class="card" id="s4-card-qtc" style="flex:1;height:500px;border-top:8px solid var(--orange)">
+            <div class="coin">Quantus (QTC)</div>
+            <div class="price" style="color:var(--orange);margin-top:8px">$34.93</div>
+            <div style="font-size:26px;font-weight:700;color:var(--red);margin-top:4px">24h -9.34%</div>
+            <div style="margin-top:22px;font-size:24px;line-height:1.7">
+              <div>Market cap <b>$13.52M</b></div>
+              <div>FDV <b>$203.89M</b></div>
+              <div>Volume 24h <b>$1.58M</b></div>
+              <div>7d <b>+42.59%</b> - 30d <b>-44.75%</b></div>
+            </div>
+            <div class="bar-track" style="margin-top:20px"><div class="bar-fill" id="s4-bar-qtc" style="width:0%;background:var(--orange)"></div></div>
+            <div class="sub" style="margin-top:8px">Volume bar, log scale</div>
+          </div>
+          <div class="card" id="s4-card-bonk" style="flex:1;height:500px;border-top:8px solid var(--teal)">
+            <div class="coin">Bonk (BONK)</div>
+            <div class="price" style="color:var(--teal);margin-top:8px">$0.00000195</div>
+            <div style="font-size:26px;font-weight:700;color:var(--green);margin-top:4px">24h +0.64%</div>
+            <div style="margin-top:22px;font-size:24px;line-height:1.7">
+              <div>Market cap <b>$171.08M</b></div>
+              <div>FDV <b>$171.08M</b></div>
+              <div>Volume 24h <b>$20.69M</b></div>
+              <div>7d <b>-10.97%</b> - 30d <b>-29.93%</b></div>
+            </div>
+            <div class="bar-track" style="margin-top:20px"><div class="bar-fill" id="s4-bar-bonk" style="width:0%;background:var(--teal)"></div></div>
+            <div class="sub" style="margin-top:8px">Volume bar, log scale</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ S5 LIQUIDITY AND VENUES 77.9-93.6 ============ -->
+      <section class="scene clip" data-start="77.9" data-duration="15.7" data-track-index="2" id="s5">
+        <div style="position:absolute;left:64px;right:64px;top:100px;display:flex;gap:24px">
+          <div class="card" id="s5-card-sol" style="flex:1;height:470px;border-top:8px solid var(--purple)">
+            <div class="coin">SOL</div>
+            <div class="big-num" style="color:var(--purple);margin-top:10px">$16.05B</div>
+            <div class="sub">on-chain reserve - deep</div>
+            <div style="margin-top:18px;font-size:26px;font-weight:700">100 venues</div>
+            <div style="font-size:24px;margin-top:6px">Median spread <b>0.02%</b></div>
+            <div class="bar-track" style="margin-top:16px"><div class="bar-fill" id="s5-bar-sol" style="width:0%;background:var(--purple)"></div></div>
+            <div style="margin-top:18px"><span class="chip">Binance SOL/USDT $258.20M</span></div>
+            <div class="sub" style="margin-top:10px">Cost to move 2% on Binance: $1.28M up / $1.85M down</div>
+          </div>
+          <div class="card" id="s5-card-qtc" style="flex:1;height:470px;border-top:8px solid var(--orange)">
+            <div class="coin">QTC</div>
+            <div class="big-num" style="color:var(--orange);margin-top:10px">27 venues</div>
+            <div class="sub">no on-chain reserve data (401)</div>
+            <div style="margin-top:18px;font-size:26px;font-weight:700">Median spread 0.60%</div>
+            <div style="font-size:24px;margin-top:6px">Exit only via listed venues</div>
+            <div class="bar-track" style="margin-top:16px"><div class="bar-fill" id="s5-bar-qtc" style="width:0%;background:var(--orange)"></div></div>
+            <div style="margin-top:18px"><span class="chip">Raydium $473.06K</span></div>
+            <div class="sub" style="margin-top:10px">Top venue by volume, spread 0.60%</div>
+          </div>
+          <div class="card" id="s5-card-bonk" style="flex:1;height:470px;border-top:8px solid var(--teal)">
+            <div class="coin">BONK</div>
+            <div class="big-num" style="color:var(--teal);margin-top:10px">100 venues</div>
+            <div class="sub">no on-chain reserve data (401)</div>
+            <div style="margin-top:18px;font-size:26px;font-weight:700">Median spread 0.51%</div>
+            <div style="font-size:24px;margin-top:6px">Exit only via listed venues</div>
+            <div class="bar-track" style="margin-top:16px"><div class="bar-fill" id="s5-bar-bonk" style="width:0%;background:var(--teal)"></div></div>
+            <div style="margin-top:18px"><span class="chip">BloFin BONK/USDT $2.60M</span></div>
+            <div class="sub" style="margin-top:10px">Top venue by volume, spread 1.53%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ S6 VOLATILITY 93.6-107.0 ============ -->
+      <section class="scene clip" data-start="93.6" data-duration="13.4" data-track-index="2" id="s6">
+        <div style="position:absolute;left:64px;right:64px;top:100px;display:flex;gap:24px">
+          <div class="card" id="s6-card-sol" style="flex:1;height:470px;border-top:8px solid var(--purple)">
+            <div class="coin">SOL - 7 days</div>
+            <div style="margin-top:14px;font-size:24px">7d range <b>$53.21 - $73.98</b></div>
+            <div style="position:relative;height:34px;margin-top:14px;background:#EFE7D3;border-radius:17px">
+              <div id="s6-dot-sol" style="position:absolute;top:2px;left:29%;width:30px;height:30px;border-radius:50%;background:var(--purple);border:3px solid #fff"></div>
+            </div>
+            <div class="sub">Price sits 29% up the range</div>
+            <div style="margin-top:20px;font-size:24px;line-height:1.8">
+              <div>Widest daily range <b style="color:var(--purple)">+15.42%</b></div>
+              <div>Biggest up <b style="color:var(--green)">+6.13%</b></div>
+              <div>Biggest down <b style="color:var(--red)">-7.17%</b></div>
+            </div>
+          </div>
+          <div class="card" id="s6-card-qtc" style="flex:1;height:470px;border-top:8px solid var(--orange)">
+            <div class="coin">QTC - 7 days</div>
+            <div style="margin-top:14px;font-size:24px">7d range <b>$23.57 - $69.24</b></div>
+            <div style="position:relative;height:34px;margin-top:14px;background:#EFE7D3;border-radius:17px">
+              <div id="s6-dot-qtc" style="position:absolute;top:2px;left:24%;width:30px;height:30px;border-radius:50%;background:var(--orange);border:3px solid #fff"></div>
+            </div>
+            <div class="sub">Price sits 24% up the range</div>
+            <div style="margin-top:20px;font-size:24px;line-height:1.8">
+              <div>Widest daily range <b style="color:var(--orange)">+38.49%</b></div>
+              <div>Biggest up <b style="color:var(--green)">+42.91%</b></div>
+              <div>Biggest down <b style="color:var(--red)">-19.94%</b></div>
+            </div>
+          </div>
+          <div class="card" id="s6-card-bonk" style="flex:1;height:470px;border-top:8px solid var(--teal)">
+            <div class="coin">BONK - 7 days</div>
+            <div style="margin-top:14px;font-size:24px">7d range <b>$0.00000162 - $0.00000223</b></div>
+            <div style="position:relative;height:34px;margin-top:14px;background:#EFE7D3;border-radius:17px">
+              <div id="s6-dot-bonk" style="position:absolute;top:2px;left:51%;width:30px;height:30px;border-radius:50%;background:var(--teal);border:3px solid #fff"></div>
+            </div>
+            <div class="sub">Price sits 51% up the range</div>
+            <div style="margin-top:20px;font-size:24px;line-height:1.8">
+              <div>Widest daily range <b style="color:var(--teal)">+19.41%</b></div>
+              <div>Biggest up <b style="color:var(--green)">+4.46%</b></div>
+              <div>Biggest down <b style="color:var(--red)">-12.82%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ S7 WHY DID IT MOVE 107.0-120.7 ============ -->
+      <section class="scene clip" data-start="107" data-duration="13.7" data-track-index="2" id="s7">
+        <div style="position:absolute;left:64px;right:64px;top:100px;display:flex;gap:24px">
+          <div class="card" id="s7-card-sol" style="flex:1;height:540px;border-top:8px solid var(--purple)">
+            <div class="coin">SOL</div>
+            <div style="margin-top:12px;font-size:30px;font-weight:800;color:var(--red)">24h -2.90%</div>
+            <div style="margin-top:16px;font-size:24px;line-height:1.7">
+              <div>Category Smart Contract Platform <b>-0.74%</b></div>
+              <div>Whole market <b>-1.98%</b></div>
+              <div>BTC dominance <b>54.34%</b></div>
+              <div>Fear and greed <b>12</b> <span class="badge red">EXTREME FEAR</span></div>
+              <div>Trending search <b>rank 10</b></div>
+            </div>
+            <div style="margin-top:10px;font-size:24px;font-weight:800;color:var(--purple)" id="s7-read-sol">Moves with the whole market today.</div>
+          </div>
+          <div class="card" id="s7-card-qtc" style="flex:1;height:540px;border-top:8px solid var(--orange)">
+            <div class="coin">QTC</div>
+            <div style="margin-top:12px;font-size:30px;font-weight:800;color:var(--green)">7d +42.59%</div>
+            <div style="margin-top:16px;font-size:24px;line-height:1.7">
+              <div>24h <b>-9.34%</b> - 30d <b>-44.75%</b></div>
+              <div>Category Layer 1 (L1) <b>-0.86%</b></div>
+              <div>Whole market <b>-2.04%</b></div>
+              <div>BTC dominance <b>54.33%</b></div>
+              <div>Trending search <b>rank 3</b></div>
+            </div>
+            <div style="margin-top:10px;font-size:24px;font-weight:800;color:var(--orange)" id="s7-read-qtc">Token-specific move: bigger than its category and the market.</div>
+          </div>
+          <div class="card" id="s7-card-bonk" style="flex:1;height:540px;border-top:8px solid var(--teal)">
+            <div class="coin">BONK</div>
+            <div style="margin-top:12px;font-size:30px;font-weight:800;color:var(--green)">24h +0.64%</div>
+            <div style="margin-top:16px;font-size:24px;line-height:1.7">
+              <div>7d <b>-10.97%</b> - 30d <b>-29.93%</b></div>
+              <div>Category Meme <b>+0.96%</b></div>
+              <div>Whole market <b>-1.98%</b></div>
+              <div>Fear and greed <b>12</b> <span class="badge red">EXTREME FEAR</span></div>
+              <div>Not trending in search today</div>
+            </div>
+            <div style="margin-top:10px;font-size:24px;font-weight:800;color:var(--teal)" id="s7-read-bonk">Quiet day: the token barely moved in 24h.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ S8 COMPARABLES 120.7-133.4 ============ -->
+      <section class="scene clip" data-start="120.7" data-duration="12.7" data-track-index="2" id="s8">
+        <div class="card" id="s8-table-card" style="position:absolute;left:64px;right:64px;top:100px;height:480px;border-top:8px solid var(--teal)">
+          <div class="kicker" style="color:var(--teal)">COMPARABLES - SOLANA ECOSYSTEM, SAME DAY</div>
+          <table class="comp" style="margin-top:14px">
+            <tr><th>Token</th><th>Price</th><th>Market cap</th><th>Volume 24h</th><th>7d</th><th>30d</th></tr>
+            <tr class="hl-row" id="s8-row-sol"><td>Solana (SOL)</td><td>$59.86</td><td>$35.55B</td><td>$3.91B</td><td>-18.57%</td><td>-32.96%</td></tr>
+            <tr id="s8-row-link"><td>Chainlink (LINK)</td><td>$7.43</td><td>$5.70B</td><td>$203.74M</td><td>-20.52%</td><td>-30.71%</td></tr>
+            <tr id="s8-row-wbtc"><td>Wrapped Bitcoin (WBTC)</td><td>$47,533</td><td>$5.58B</td><td>$243.67M</td><td>-21.29%</td><td>-37.17%</td></tr>
+          </table>
+          <div class="sub" style="margin-top:18px">Same market, same day, same table. No token is judged alone. Stablecoins excluded. Source: CoinGecko /coins/markets.</div>
+        </div>
+      </section>
+
+      <!-- ============ S9 SCOUT 133.4-148.3 ============ -->
+      <section class="scene clip" data-start="133.4" data-duration="14.9" data-track-index="2" id="s9">
+        <div class="card" id="s9-card" style="position:absolute;left:64px;right:64px;top:96px;height:500px;border-top:8px solid var(--orange)">
+          <div class="kicker" style="color:var(--orange)">SCOUT MODE - NEWEST SOLANA POOLS, LIVE 8 DEC 2026 06:20 UTC</div>
+          <div id="s9-rows" style="margin-top:16px;font-size:24px;line-height:1.75">
+            <div class="s9-row" style="font-weight:700"><span class="badge teal">NEW</span> GCR / SOL - FDV <b>$7,621</b> - reserve <b>$3,766</b> - volume 24h <b>$2,429</b> - created 06:19:01Z</div>
+            <div class="s9-row" style="font-weight:700"><span class="badge teal">NEW</span> GTA$$$$AA / SOL - FDV <b>$1,784</b> - reserve <b>$779</b> - volume 24h <b>$46</b></div>
+            <div class="s9-row" style="font-weight:700"><span class="badge teal">NEW</span> Peace / SOL - FDV <b>$2,185</b> - reserve <b>$1,698</b> - volume 24h <b>$702</b></div>
+            <div class="s9-row" style="font-weight:700"><span class="badge teal">NEW</span> -_- / SOL - FDV <b>$6,316</b> - reserve <b>$11,818</b> - volume 24h <b>$427</b></div>
+            <div class="s9-row" style="font-weight:700"><span class="badge teal">NEW</span> YI / YELLOW - FDV <b>$756</b> - reserve <b>$600</b> - volume 24h <b>$0.06</b></div>
+          </div>
+          <div style="margin-top:18px"><span class="chip">python -m agent AhbQ23fdX358Xr2QZ35kEtvALdxUEygaENEQhP2bpump</span></div>
+          <div class="sub" style="margin-top:10px">One command turns a fresh pool into a full memo. Source: CoinGecko /onchain/networks/solana/new_pools.</div>
+        </div>
+      </section>
+
+      <!-- ============ S10 SCORE AND MEMO 148.3-177.5 ============ -->
+      <section class="scene clip" data-start="148.3" data-duration="29.2" data-track-index="2" id="s10">
+        <div id="s10-gauges" style="position:absolute;left:64px;right:64px;top:96px;display:flex;gap:24px">
+          <div class="card" style="flex:1;height:440px;text-align:center;border-top:8px solid var(--purple)">
+            <div class="coin">Solana (SOL)</div>
+            <svg width="320" height="180" viewBox="0 0 400 260" style="margin-top:6px">
+              <path d="M 78.8 260 A 140 140 0 1 1 321.2 260" fill="none" stroke="#EFE7D3" stroke-width="26" />
+              <path d="M 78.8 260 A 140 140 0 0 1 229.1 53.1" fill="none" stroke="#DC2626" stroke-width="26" opacity="0.55" />
+              <path d="M 229.1 53.1 A 140 140 0 0 1 338.5 169.6" fill="none" stroke="#D97706" stroke-width="26" opacity="0.85" />
+              <path d="M 338.5 169.6 A 140 140 0 0 1 321.2 260" fill="none" stroke="#16A34A" stroke-width="26" opacity="0.55" />
+              <line id="s10-needle-sol" x1="200" y1="190" x2="200" y2="65" stroke="#17233B" stroke-width="6" stroke-linecap="round" />
+              <circle cx="200" cy="190" r="14" fill="#17233B" />
+            </svg>
+            <div id="s10-score-sol" style="font-size:56px;font-weight:800;color:var(--amber);line-height:1">84 / 100</div>
+            <div style="font-size:26px;font-weight:800;color:var(--amber)">CAUTION</div>
+            <div class="sub" style="margin-top:6px">capped: holders unknown</div>
+          </div>
+          <div class="card" style="flex:1;height:440px;text-align:center;border-top:8px solid var(--orange)">
+            <div class="coin">Quantus (QTC)</div>
+            <svg width="320" height="180" viewBox="0 0 400 260" style="margin-top:6px">
+              <path d="M 78.8 260 A 140 140 0 1 1 321.2 260" fill="none" stroke="#EFE7D3" stroke-width="26" />
+              <path d="M 78.8 260 A 140 140 0 0 1 229.1 53.1" fill="none" stroke="#DC2626" stroke-width="26" opacity="0.55" />
+              <path d="M 229.1 53.1 A 140 140 0 0 1 338.5 169.6" fill="none" stroke="#D97706" stroke-width="26" opacity="0.85" />
+              <path d="M 338.5 169.6 A 140 140 0 0 1 321.2 260" fill="none" stroke="#16A34A" stroke-width="26" opacity="0.55" />
+              <line id="s10-needle-qtc" x1="200" y1="190" x2="200" y2="65" stroke="#17233B" stroke-width="6" stroke-linecap="round" />
+              <circle cx="200" cy="190" r="14" fill="#17233B" />
+            </svg>
+            <div id="s10-score-qtc" style="font-size:56px;font-weight:800;color:var(--amber);line-height:1">60 / 100</div>
+            <div style="font-size:26px;font-weight:800;color:var(--amber)">CAUTION</div>
+            <div class="sub" style="margin-top:6px">live mint authority</div>
+          </div>
+          <div class="card" style="flex:1;height:440px;text-align:center;border-top:8px solid var(--teal)">
+            <div class="coin">Bonk (BONK)</div>
+            <svg width="320" height="180" viewBox="0 0 400 260" style="margin-top:6px">
+              <path d="M 78.8 260 A 140 140 0 1 1 321.2 260" fill="none" stroke="#EFE7D3" stroke-width="26" />
+              <path d="M 78.8 260 A 140 140 0 0 1 229.1 53.1" fill="none" stroke="#DC2626" stroke-width="26" opacity="0.55" />
+              <path d="M 229.1 53.1 A 140 140 0 0 1 338.5 169.6" fill="none" stroke="#D97706" stroke-width="26" opacity="0.85" />
+              <path d="M 338.5 169.6 A 140 140 0 0 1 321.2 260" fill="none" stroke="#16A34A" stroke-width="26" opacity="0.55" />
+              <line id="s10-needle-bonk" x1="200" y1="190" x2="200" y2="65" stroke="#17233B" stroke-width="6" stroke-linecap="round" />
+              <circle cx="200" cy="190" r="14" fill="#17233B" />
+            </svg>
+            <div id="s10-score-bonk" style="font-size:56px;font-weight:800;color:var(--amber);line-height:1">75 / 100</div>
+            <div style="font-size:26px;font-weight:800;color:var(--amber)">CAUTION</div>
+            <div class="sub" style="margin-top:6px">authorities clean, holders unknown</div>
+          </div>
+        </div>
+        <div id="s10-memo" class="card" style="position:absolute;left:64px;right:64px;top:96px;height:400px;opacity:0;border-top:8px solid var(--teal)">
+          <div class="kicker" style="color:var(--teal)">THE MEMO - REAL OUTPUT, 8 DEC 2026</div>
+          <div class="mono" style="margin-top:16px;font-size:22px;line-height:1.7">
+            <div id="s10-memo-l1" style="font-weight:700">## DECISION: CAUTION - unknown holder concentration caps score at 84</div>
+            <div id="s10-memo-l2">Score: 84 / 100 (raw 85). Bands: 85-100 GO, 55-84 CAUTION, below 55 BLOCK.</div>
+            <div id="s10-memo-l3" style="font-weight:700;color:var(--red)">- mint authority LIVE at FvULawNPGBbuwYus74ECaQoV1oH9Tk6XPN7VPN51NYds: supply can still grow</div>
+            <div id="s10-memo-l4">Quantus (QTC) - Score: 60 / 100 (raw 60). Bonk (BONK) - Score: 75 / 100 (raw 75).</div>
+            <div id="s10-memo-l5" class="sub" style="margin-top:10px">Every figure cites its source endpoint and fetch time. This memo is research, not financial advice.</div>
+          </div>
+        </div>
+        <div id="s10-run" style="position:absolute;left:64px;right:64px;top:96px;opacity:0">
+          <div class="term" style="height:210px">
+            <div class="cmd" id="s10-cmd1">$ pip install -r requirements.txt</div>
+            <div class="cmd" id="s10-cmd2">$ python -m agent SOL</div>
+            <div class="amber" id="s10-out">DECISION: CAUTION - Score: 84 / 100</div>
+            <div class="dim" id="s10-note">No key, no account, no .env file. A free demo key unlocks the gated onchain endpoints.</div>
+          </div>
+          <div id="s10-title" style="text-align:center;margin-top:26px">
+            <div style="font-size:46px;font-weight:800">Argus</div>
+            <div class="sub" style="margin-top:8px">Data provided by CoinGecko. Research, not financial advice.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#progress-fill", { width: "0%" }, { width: "100%", duration: 177.5, ease: "none" }, 0);
+      // S1 intro 0-18.9
+      tl.fromTo("#s1-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 0.5);
+      tl.fromTo("#s1-line", { strokeDashoffset: 1400 }, { strokeDashoffset: 0, duration: 6, ease: "none" }, 2);
+      tl.fromTo("#s1-line2", { strokeDashoffset: 1400 }, { strokeDashoffset: 0, duration: 6, ease: "none" }, 2.5);
+      tl.fromTo(".s1-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 1.2 }, 4);
+      tl.fromTo("#s1-q", { scale: 0 }, { scale: 1, duration: 0.6, ease: "back.out(2)" }, 12);
+      // S2 input 18.9-35.5
+      tl.fromTo("#s2-input1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 18.9);
+      tl.fromTo("#s2-type-sol", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "steps(3)" }, 19.7);
+      tl.fromTo("#s2-card-sol", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 21.5);
+      tl.fromTo("#s2-input2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 26);
+      tl.fromTo("#s2-type-addr", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 2, ease: "steps(14)" }, 26.8);
+      // S3 safety checks 35.5-60.1
+      tl.fromTo("#s3-card-a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 35.5);
+      tl.fromTo("#s3-sol-mint", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 37);
+      tl.fromTo("#s3-qtc-mint", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 38);
+      tl.fromTo("#s3-qtc-mint", { scale: 1 }, { scale: 1.12, duration: 0.4, yoyo: true, repeat: 1, immediateRender: false }, 39.5);
+      tl.fromTo("#s3-card-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 41.5);
+      tl.fromTo("#s3-sol-freeze", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 43);
+      tl.fromTo("#s3-qtc-freeze", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 44);
+      tl.fromTo("#s3-card-c", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 46);
+      tl.fromTo("#s3-bar-rpc", { width: "0%" }, { width: "2%", duration: 1, ease: "none" }, 47.5);
+      tl.fromTo("#s3-bar-cg", { width: "0%" }, { width: "100%", duration: 1, ease: "none" }, 48.5);
+      tl.fromTo("#s3-mismatch", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 50);
+      tl.fromTo("#s3-card-d", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 52);
+      tl.fromTo("#s3-unknown", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 53.5);
+      // S4 market data 60.1-77.9
+      tl.fromTo("#s4-card-sol", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 60.1);
+      tl.fromTo("#s4-card-qtc", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 61.5);
+      tl.fromTo("#s4-card-bonk", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 63);
+      tl.fromTo("#s4-bar-sol", { width: "0%" }, { width: "100%", duration: 1.2, ease: "power2.out" }, 64.5);
+      tl.fromTo("#s4-bar-qtc", { width: "0%" }, { width: "17%", duration: 1.2, ease: "power2.out" }, 64.5);
+      tl.fromTo("#s4-bar-bonk", { width: "0%" }, { width: "44%", duration: 1.2, ease: "power2.out" }, 64.5);
+      // S5 liquidity and venues 77.9-93.6
+      tl.fromTo("#s5-card-sol", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 77.9);
+      tl.fromTo("#s5-card-qtc", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 79.3);
+      tl.fromTo("#s5-card-bonk", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 80.7);
+      tl.fromTo("#s5-bar-sol", { width: "0%" }, { width: "100%", duration: 1.2, ease: "power2.out" }, 82);
+      tl.fromTo("#s5-bar-qtc", { width: "0%" }, { width: "27%", duration: 1.2, ease: "power2.out" }, 82);
+      tl.fromTo("#s5-bar-bonk", { width: "0%" }, { width: "100%", duration: 1.2, ease: "power2.out" }, 82);
+      // S6 volatility 93.6-107.0
+      tl.fromTo("#s6-card-sol", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 93.6);
+      tl.fromTo("#s6-card-qtc", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 94.8);
+      tl.fromTo("#s6-card-bonk", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 96);
+      tl.fromTo("#s6-dot-sol", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, 95);
+      tl.fromTo("#s6-dot-qtc", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, 96.2);
+      tl.fromTo("#s6-dot-bonk", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, 97.4);
+      // S7 why did it move 107.0-120.7
+      tl.fromTo("#s7-card-sol", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 107);
+      tl.fromTo("#s7-card-qtc", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 108.2);
+      tl.fromTo("#s7-card-bonk", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 109.4);
+      tl.fromTo("#s7-read-sol", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 110.5);
+      tl.fromTo("#s7-read-qtc", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 111.5);
+      tl.fromTo("#s7-read-bonk", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 112.5);
+      // S8 comparables 120.7-133.4
+      tl.fromTo("#s8-table-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 120.7);
+      tl.fromTo("#s8-row-sol", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.7, ease: "power2.out" }, 121.7);
+      tl.fromTo("#s8-row-link", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.7, ease: "power2.out" }, 122.7);
+      tl.fromTo("#s8-row-wbtc", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.7, ease: "power2.out" }, 123.7);
+      // S9 scout 133.4-148.3
+      tl.fromTo("#s9-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 133.4);
+      tl.fromTo(".s9-row", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out", stagger: 0.8 }, 134.4);
+      // S10 score and memo 148.3-177.5
+      tl.fromTo("#s10-gauges", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 148.3);
+      tl.fromTo("#s10-needle-sol", { attr: { transform: "rotate(-120 200 190)" } }, { attr: { transform: "rotate(81.6 200 190)" }, duration: 2.5, ease: "power2.out" }, 149.5);
+      tl.fromTo("#s10-needle-qtc", { attr: { transform: "rotate(-120 200 190)" } }, { attr: { transform: "rotate(24 200 190)" }, duration: 2.5, ease: "power2.out" }, 150);
+      tl.fromTo("#s10-needle-bonk", { attr: { transform: "rotate(-120 200 190)" } }, { attr: { transform: "rotate(60 200 190)" }, duration: 2.5, ease: "power2.out" }, 150.5);
+      tl.fromTo("#s10-score-sol", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 151.8);
+      tl.fromTo("#s10-score-qtc", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 152.3);
+      tl.fromTo("#s10-score-bonk", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 152.8);
+      tl.to("#s10-gauges", { opacity: 0, duration: 0.8 }, 160);
+      tl.fromTo("#s10-memo", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 160.5);
+      tl.fromTo("#s10-memo-l1", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 161.5);
+      tl.fromTo("#s10-memo-l3", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 162.5);
+      tl.fromTo("#s10-memo-l4", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 163.5);
+      tl.to("#s10-memo", { opacity: 0, duration: 0.8 }, 168);
+      tl.fromTo("#s10-run", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 168.5);
+      tl.fromTo("#s10-cmd1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 2, ease: "steps(30)" }, 169);
+      tl.fromTo("#s10-cmd2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 2, ease: "steps(20)" }, 171.5);
+      tl.fromTo("#s10-out", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 174);
+      tl.fromTo("#s10-note", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 174.8);
+      tl.fromTo("#s10-title", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 175.5);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

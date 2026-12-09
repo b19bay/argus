@@ -1,0 +1,186 @@
+# Due Diligence Memo: Solana (SOL)
+
+Input: `SOL` (ticker)
+Generated: 2026-12-08T06:16:36Z UTC
+
+## DECISION: CAUTION - unknown holder concentration caps score at 84
+
+Score: 84 / 100 (raw 85). Bands: 85-100 GO, 55-84 CAUTION, below 55 BLOCK. This memo is research, not financial advice.
+
+## Score breakdown
+
+### Authorities (mint + freeze): 30 / 30
+- mint authority renounced (null): supply cannot grow
+- freeze authority renounced (null): holders cannot be frozen
+
+### Liquidity / exit: 25 / 25
+- deep reserve: $16,053,762,359
+- also listed on 100 venues (tickers, page 1)
+
+### Holder concentration: 0 / 15
+- top 10 holder share unknown
+
+### Market activity: 15 / 15
+- 24h volume $3,905,655,656
+- 30 day price history available
+- FDV reported
+
+### Transparency: 15 / 15
+- listed on CoinGecko with a coin id
+- homepage or community links listed
+- categories listed
+
+Hard cap applied: unknown holder concentration caps score at 84
+
+## Market data
+
+| Field | Value | Source |
+| --- | --- | --- |
+| Price | $59.8600 | CoinGecko /coins/{id} |
+| Market cap | $35.55B | CoinGecko /coins/{id} |
+| FDV | $38.24B | CoinGecko /coins/{id} |
+| Volume 24h | $3.91B | CoinGecko /coins/{id} |
+| Price change 24h | -2.90% | CoinGecko /coins/{id} |
+| Price change 7d | -18.57% | CoinGecko /coins/{id} market_chart |
+| Price change 30d | -32.96% | CoinGecko /coins/{id} market_chart |
+| ATH | $293.31 (-79.59%) | CoinGecko /coins/{id} |
+| Circulating supply | 593,811,359 | CoinGecko /coins/{id} |
+| Total supply | 638,892,009 | CoinGecko /coins/{id} |
+| Max supply | tidak tersedia | CoinGecko /coins/{id} |
+
+## Price history (30 days, CoinGecko /coins/{id}/market_chart)
+
+- Points: 721
+- Start (30d ago): $89.1077
+- End (now): $59.7399
+- 30d high / low: $89.6071 / $53.9469
+- 7d high / low: $73.8711 / $53.9469
+
+## Volatility (7 days, CoinGecko /coins/{id}/ohlc)
+
+- Candles: 42 (4h granularity)
+- Biggest single-day move up: +6.13%
+- Biggest single-day move down: -7.17%
+- Widest daily range: +15.42% (average +3.42%)
+- 7d high / low: $73.9800 / $53.2100
+- Current price sits 29% up the 7 day range
+
+## Why did it move (market context)
+
+- Token 24h / 7d / 30d: -2.90% / -18.57% / -32.96%
+- Category Smart Contract Platform 24h: -0.74% (volume 24h $71.93B)
+- Whole market 24h: -1.98%; BTC dominance 54.3378150737565%; fear and greed 12 (extreme_fear)
+- Not in today's top 30 gainers or losers.
+- Trending in CoinGecko search today (rank 10).
+- Read: moves with the whole market today.
+
+## Onchain liquidity (Solana)
+
+- Onchain price: $59.9068
+  Source: CoinGecko /onchain/networks/solana/tokens/{address}
+- Total reserve across pools: $16.05B (deep (above $250K))
+  Source: CoinGecko /onchain/networks/solana/tokens/{address}
+- Top pool breakdown: tidak tersedia via public API tanpa kunci.
+  The /tokens/{address}/pools endpoint returned HTTP 401
+  in this run (see evidence/endpoint-verification.md).
+
+## Trading venues (CoinGecko /coins/{id}/tickers)
+
+- Tickers returned: 100 on page 1 (0 trusted green, 0 stale, 5 anomalous)
+- Median bid-ask spread: 0.02%
+- Top venues by volume:
+  - Binance SOL/USDT: volume 24h $258.20M, trust tidak tersedia, spread 0.02%
+  - FameEX SOL/USDT: volume 24h $256.58M, trust tidak tersedia, spread 0.02%
+  - Bitazza SOL/THB: volume 24h $249.88M, trust tidak tersedia, spread 0.15%
+  - BVOX SOL/USDT: volume 24h $207.66M, trust tidak tersedia, spread 0.05%
+  - Deepcoin SOL/USDT: volume 24h $207.07M, trust tidak tersedia, spread 0.02%
+- Cost to move price 2% up / down on Binance: $1.28M / $1.85M
+  Source: /coins/{id}/tickers
+
+## Solana mint checks (public RPC, independent second source)
+
+Mint: `So11111111111111111111111111111111111111112`
+Note: Native SOL has no mint of its own, so onchain and RPC checks use Wrapped SOL (WSOL), its 1:1 SPL wrapper.
+- Program: classic SPL Token (`TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`)
+- Decimals: 9
+- Supply (raw, RPC): 0
+  Note: RPC reports supply 0 for this mint (observed
+  repeatedly); holder share uses CoinGecko supply
+  instead when available.
+- Supply mismatch: Solana RPC reports 0 tokens while CoinGecko reports total supply 638,892,009 (100% apart). Treat supply figures with caution.
+- Mint authority: null (renounced)
+- Freeze authority: null (renounced)
+- Token-2022 extensions: not applicable (classic SPL)
+  Source: Solana RPC getAccountInfo, https://api.mainnet-beta.solana.com
+
+## Holder concentration
+
+- Top 10 holder share: tidak tersedia.
+  Reason: RPC getTokenLargestAccounts failed after 3 attempts: HTTP Error 429: Too Many Requests
+- CoinGecko top holders: tidak tersedia via public API tanpa kunci.
+  The /tokens/{address}/top_holders endpoint returned HTTP 401
+  in this run (see evidence/endpoint-verification.md).
+
+## Supply trend (30 days)
+
+- Total supply trend: tidak tersedia (key-gated, see Not available).
+- Circulating supply trend: tidak tersedia (key-gated, see Not available).
+
+## Top traders (CoinGecko onchain top_traders, key-only)
+
+Tidak tersedia: key-gated (see Not available), or the token is not supported (beta, created after 1 Sep 2023 only).
+
+## Pool liquidity events (CoinGecko onchain, key-only)
+
+Tidak tersedia: key-gated (see Not available), or no top pool address from the gated pools probe.
+
+## Comparables (CoinGecko /coins/markets, category solana-ecosystem)
+
+| Token | Price | Market cap | FDV | Volume 24h | 7d | 30d |
+| --- | --- | --- | --- | --- | --- | --- |
+| Chainlink (LINK) | $7.4300 | $5.70B | $7.43B | $203.74M | -20.52% | -30.71% |
+| Wrapped Bitcoin (WBTC) | $47533.00 | $5.58B | $5.58B | $243.67M | -21.29% | -37.17% |
+| Coinbase Wrapped BTC (CBBTC) | $47489.00 | $5.07B | $5.07B | $506.51M | -21.41% | -37.24% |
+
+Stablecoins are excluded from comparables.
+
+## Not available (and why)
+
+- supply trend (30 days): total_supply_chart and circulating_supply_chart return HTTP 401 keyless (verified 8 Dec 2026, see API-MAXIMIZATION.md); set COINGECKO_API_KEY to unlock
+- supply breakdown: supply_breakdown returns HTTP 401 keyless (verified 8 Dec 2026, see API-MAXIMIZATION.md); set COINGECKO_API_KEY to unlock
+- gainers/losers context: GET /coins/top_gainers_losers returned HTTP 401
+- megafilter comparables: GET /coins/megafilter returned HTTP 401, falling back to /coins/markets
+- CoinGecko token info: GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info returned HTTP 401: not available via public API without a key
+- CoinGecko top holders: GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders returned HTTP 401: not available via public API without a key
+- CoinGecko top pools: GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools returned HTTP 401: not available via public API without a key
+- Solana RPC largest accounts: RPC getTokenLargestAccounts failed after 3 attempts: HTTP Error 429: Too Many Requests
+
+## Sources (endpoint + fetch time UTC)
+
+- GET /search?query=SOL - HTTP 200 - 2026-12-08T06:12:31Z
+- GET /coins/solana - HTTP 200 - 2026-12-08T06:12:47Z
+- GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112 - HTTP 200 - 2026-12-08T06:13:01Z
+- GET /coins/solana/market_chart?vs_currency=usd&days=30 - HTTP 200 - 2026-12-08T06:13:16Z
+- GET /coins/solana/ohlc?vs_currency=usd&days=7 - HTTP 200 - 2026-12-08T06:13:31Z
+- GET /coins/solana/tickers?order=volume_desc&depth=true - HTTP 200 - 2026-12-08T06:13:46Z
+- GET /coins/categories - HTTP 200 - 2026-12-08T06:14:01Z
+- GET /global - HTTP 200 - 2026-12-08T06:14:16Z
+- GET /coins/top_gainers_losers?duration=24h - HTTP 401 - 2026-12-08T06:14:31Z
+- GET /search/trending - HTTP 200 - 2026-12-08T06:14:47Z
+- GET /coins/megafilter?category=smart-contract-platform - HTTP 401 - 2026-12-08T06:15:02Z
+- GET /coins/markets?category=solana-ecosystem - HTTP 200 - 2026-12-08T06:15:17Z
+- GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info - HTTP 401 - 2026-12-08T06:15:31Z
+- GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders - HTTP 401 - 2026-12-08T06:15:46Z
+- GET /onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools - HTTP 401 - 2026-12-08T06:16:01Z
+- Solana RPC https://api.mainnet-beta.solana.com - getAccountInfo + getTokenLargestAccounts
+
+## Call budget this run
+
+- CoinGecko calls made: 15 (cached: 1, rate limit hits: 0)
+- Solana RPC calls made: 4 (failed: 3)
+- Pacing: max 4 CoinGecko calls per minute, 15 s between calls.
+
+Data provided by CoinGecko.
+
+Disclaimer: this memo is automated research for a hackathon demo. It is not financial advice, not an offer to buy or sell, and the score is only as good as the public data it could fetch. Verify everything independently before any decision.
+

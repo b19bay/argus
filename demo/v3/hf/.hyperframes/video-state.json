@@ -1,0 +1,603 @@
+{
+  "version": 1,
+  "historyId": "68f81a8c-c1f2-480f-8a02-73c0acd4d23e",
+  "currentRevision": "e5b52dac-f78a-436e-80e5-3f2ed813446f",
+  "pendingChanges": false,
+  "files": {
+    "assets/gsap.min.js": {
+      "hash": "96c01b81f44a3290e2b4532f55e2c9534b2adc43273a19f3756b2cb41f0fd0b6",
+      "content": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/96/96c01b81f44a3290e2b4532f55e2c9534b2adc43273a19f3756b2cb41f0fd0b6"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "63225eab5b54ede133010a8dce9a196676f56797fd70fba79e572ff805863477",
+      "content": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/63/63225eab5b54ede133010a8dce9a196676f56797fd70fba79e572ff805863477"
+    },
+    "meta.json": {
+      "hash": "acffedbbc668b4082c8b60311c9fcb1f48f6846f7d43db0dac58b149b0f6024d",
+      "content": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/ac/acffedbbc668b4082c8b60311c9fcb1f48f6846f7d43db0dac58b149b0f6024d"
+    },
+    "package.json": {
+      "hash": "04bbbf8fb29fad20f49a6e1dca4d12ccea67236656f11b860496500d8ed834e6",
+      "content": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/04/04bbbf8fb29fad20f49a6e1dca4d12ccea67236656f11b860496500d8ed834e6"
+    }
+  },
+  "revisions": {
+    "67f70e6b-8a86-4f43-ac62-9259c57273eb": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796758665830,
+      "endedAt": 1796758665833,
+      "files": {
+        "index.html": {
+          "before": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/68/68130c9a3d2042d0d998e5599ea1236865cbfbe5cf93bb3a351865b3454b2767",
+          "after": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/7c/7cb9856d1204e94d890934c32459e23bfb7db5db2bab5cf69997215871eeceeb"
+        }
+      }
+    },
+    "59be89f1-1a39-45c9-bf38-6d500c640a97": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796758731153,
+      "endedAt": 1796758731154,
+      "files": {
+        "index.html": {
+          "before": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/7c/7cb9856d1204e94d890934c32459e23bfb7db5db2bab5cf69997215871eeceeb",
+          "after": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/da/dad8db2bf26d7e0db09a6e84d7cbee0fcb964db2d534526d2e98abd103db7679"
+        }
+      }
+    },
+    "ef6192ed-8d9d-4d05-b800-0b8cec7b46a3": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796758744519,
+      "endedAt": 1796758744520,
+      "files": {
+        "index.html": {
+          "before": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/da/dad8db2bf26d7e0db09a6e84d7cbee0fcb964db2d534526d2e98abd103db7679",
+          "after": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/9f/9f079a1a0125a9b8fe42be88875a9f25919ec7891e26480afc466ec0f58e77f3"
+        }
+      }
+    },
+    "e5b52dac-f78a-436e-80e5-3f2ed813446f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796760279943,
+      "endedAt": 1796760279944,
+      "files": {
+        "index.html": {
+          "before": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/9f/9f079a1a0125a9b8fe42be88875a9f25919ec7891e26480afc466ec0f58e77f3",
+          "after": "/home/hatch/.cache/hyperframes/history/68f81a8c-c1f2-480f-8a02-73c0acd4d23e/blobs/63/63225eab5b54ede133010a8dce9a196676f56797fd70fba79e572ff805863477"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "bc18dafd-32c2-4bc2-be7d-60fe1a6acdc5"
+    },
+    "revisions": {
+      "67f70e6b-8a86-4f43-ac62-9259c57273eb": [
+        {
+          "id": "765c9282-bfeb-4d49-9080-f18c98e50d7e",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796758687048,
+          "contentHash": "7194953050608c6b70a74c95338cf35aff140bb334d6fbf82be5c64c64f2f7af",
+          "revision": "67f70e6b-8a86-4f43-ac62-9259c57273eb",
+          "inputFingerprint": "07cb2882a9bc9e9bd2e24059c50962c560d92d5378226ae350b0f4399ec87bec",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "57bc899d-e0ed-4edb-8986-b5f24d2acf60"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "bc18dafd-32c2-4bc2-be7d-60fe1a6acdc5",
+        "scope": "project",
+        "report": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/hf/.hyperframes/artifacts/checks/bc18dafd-32c2-4bc2-be7d-60fe1a6acdc5.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796758613524,
+        "contentHash": "a41f59bdc6d4e5624eea7cccf94cb906c8e4879ec9a65fa336b4e89f4059cffb",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "ef6192ed-8d9d-4d05-b800-0b8cec7b46a3",
+      "id": "89f39ef1-a4ea-4405-979b-3df0732e3783-0"
+    },
+    "revisions": {
+      "67f70e6b-8a86-4f43-ac62-9259c57273eb": [
+        {
+          "scope": "full",
+          "id": "3f982b9e-93b6-4047-954e-6b049a4a3406-0",
+          "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps2/frame-00-at-56s.png",
+          "time": 56,
+          "metadata": {
+            "width": 1280,
+            "height": 720,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796758704908,
+          "contentHash": "9b75b5ed72ccd2dda34432aae02c00ed8757024872c823d3aca04e129a9c84dd",
+          "revision": "67f70e6b-8a86-4f43-ac62-9259c57273eb",
+          "inputFingerprint": "07cb2882a9bc9e9bd2e24059c50962c560d92d5378226ae350b0f4399ec87bec",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "3f982b9e-93b6-4047-954e-6b049a4a3406-1",
+          "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps2/frame-01-at-68s.png",
+          "time": 68,
+          "metadata": {
+            "width": 1280,
+            "height": 720,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796758704909,
+          "contentHash": "921111c0a3453abb92022b860baf93031949e7ff6ab23c9f098f849412fd1408",
+          "revision": "67f70e6b-8a86-4f43-ac62-9259c57273eb",
+          "inputFingerprint": "07cb2882a9bc9e9bd2e24059c50962c560d92d5378226ae350b0f4399ec87bec",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "3f982b9e-93b6-4047-954e-6b049a4a3406-2",
+          "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps2/frame-02-at-114s.png",
+          "time": 114,
+          "metadata": {
+            "width": 1280,
+            "height": 720,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796758704909,
+          "contentHash": "92d9f6136d203f3006bc11acdfcacfb091104b78e8478efe6d3c84ca583cefc0",
+          "revision": "67f70e6b-8a86-4f43-ac62-9259c57273eb",
+          "inputFingerprint": "07cb2882a9bc9e9bd2e24059c50962c560d92d5378226ae350b0f4399ec87bec",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "3f982b9e-93b6-4047-954e-6b049a4a3406-3",
+          "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps2/frame-03-at-153s.png",
+          "time": 153,
+          "metadata": {
+            "width": 1280,
+            "height": 720,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796758704909,
+          "contentHash": "55fa8106252d7bfea33bfb7dc25caa9dc8881f466c0bcc3e0d2b072cea087e56",
+          "revision": "67f70e6b-8a86-4f43-ac62-9259c57273eb",
+          "inputFingerprint": "07cb2882a9bc9e9bd2e24059c50962c560d92d5378226ae350b0f4399ec87bec",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "3f982b9e-93b6-4047-954e-6b049a4a3406-4",
+          "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps2/frame-04-at-176s.png",
+          "time": 176,
+          "metadata": {
+            "width": 1280,
+            "height": 720,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796758704909,
+          "contentHash": "445cffd69dc491ea5144621cdf461cf291eb9c8c980234f7efae7c8d997a04a2",
+          "revision": "67f70e6b-8a86-4f43-ac62-9259c57273eb",
+          "inputFingerprint": "07cb2882a9bc9e9bd2e24059c50962c560d92d5378226ae350b0f4399ec87bec",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "59be89f1-1a39-45c9-bf38-6d500c640a97": [
+        {
+          "scope": "full",
+          "id": "c7e4caf6-66ba-4a97-8933-4699de5019dc-0",
+          "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps3/frame-00-at-56s.png",
+          "time": 56,
+          "metadata": {
+            "width": 1280,
+            "height": 720,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796758735580,
+          "contentHash": "f96f2303c060a4c5e27d6f037fc68054e9f6d5e62a85487edaa167bee1c3cf0e",
+          "revision": "59be89f1-1a39-45c9-bf38-6d500c640a97",
+          "inputFingerprint": "a7b2a5554ef350c0b71099d90c1216851e4ee55938ca7c47ab8fcc55790b4012",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "c7e4caf6-66ba-4a97-8933-4699de5019dc-1",
+          "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps3/frame-01-at-114s.png",
+          "time": 114,
+          "metadata": {
+            "width": 1280,
+            "height": 720,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796758735580,
+          "contentHash": "13915a22822ecc59664293e878ecfff972d121b801765d917c13ee8eb6300bf3",
+          "revision": "59be89f1-1a39-45c9-bf38-6d500c640a97",
+          "inputFingerprint": "a7b2a5554ef350c0b71099d90c1216851e4ee55938ca7c47ab8fcc55790b4012",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "ef6192ed-8d9d-4d05-b800-0b8cec7b46a3": [
+        {
+          "scope": "full",
+          "id": "89f39ef1-a4ea-4405-979b-3df0732e3783-0",
+          "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps4/frame-00-at-56s.png",
+          "time": 56,
+          "metadata": {
+            "width": 1280,
+            "height": 720,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796758748683,
+          "contentHash": "365b7d51628ca459c4f76069da637d83a7fb607b5a31815998dcd375f9a99ae1",
+          "revision": "ef6192ed-8d9d-4d05-b800-0b8cec7b46a3",
+          "inputFingerprint": "9524276ba5ed91b7c45ad426bb92bf1f9a143f025690df5fcca491f4b8c825a6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-0",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-00-at-8s.png",
+        "time": 8,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631510,
+        "contentHash": "d9e45d0c7ed6af45a4090d39a6666ac4ebf6e86bbaaaa71a31b4e6acf55a3c5b",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-1",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-01-at-25s.png",
+        "time": 25,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631511,
+        "contentHash": "f6b8d00c70e829ec7603da105e353261eaba825de4f837c7b54d2912aa47cd78",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-2",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-02-at-45s.png",
+        "time": 45,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631511,
+        "contentHash": "33c586d48a8643f6012f6b5de4838fe22c07ade4468671ab109fe0cc32cddeae",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-3",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-03-at-68s.png",
+        "time": 68,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631511,
+        "contentHash": "615ccb0ca08574b429e20430705fda273056af061d4bde5a7466627d30b4b692",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-4",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-04-at-85s.png",
+        "time": 85,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631511,
+        "contentHash": "e02f2ed84d598ba1b9ff09382d59bd77247538ed544e6ada9cdc98bed4b999e2",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-5",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-05-at-100s.png",
+        "time": 100,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631511,
+        "contentHash": "6465e2c8351c6119848e530b34687b5d06928b8c44a18511faea67edd1b38185",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-6",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-06-at-114s.png",
+        "time": 114,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631511,
+        "contentHash": "013cbe055f92d25d9b66c46ce697c679db10c3404170aca1b421648cf2efdc40",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-7",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-07-at-127s.png",
+        "time": 127,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631511,
+        "contentHash": "420af53f3e23decb1e4a5e1e08807cbdda7d90cf6bf6d1ebb59535fae991ea21",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-8",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-08-at-140s.png",
+        "time": 140,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631511,
+        "contentHash": "51be88788c75c13dc157c707ae0ef754424755d55b34e0ad6356c30fedfc2d30",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-9",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-09-at-152s.png",
+        "time": 152,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631511,
+        "contentHash": "08c028e6b469a653e1a06d6e35fbe50673365fb6d381c9767475c4de3a98eba0",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-10",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-10-at-164s.png",
+        "time": 164,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631511,
+        "contentHash": "47b37f4e9f0961f662daff861adb86f182452888098f83a90925c17832262fd2",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "62345685-9f3a-40de-bbba-65c3367c5e3c-11",
+        "image": "/home/hatch/workspace/coingecko-hackathon/token-due-diligence-agent/demo/v3/snaps/frame-11-at-172s.png",
+        "time": 172,
+        "metadata": {
+          "width": 1280,
+          "height": 720,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1796758631511,
+        "contentHash": "56f92fc98e895db575a5e288d08dcda37c4ac34eda826173da5a046dc07f70b7",
+        "revision": null,
+        "inputFingerprint": "f32215cb288a161d6ec91c9f68c9f266f7dead81f86f75bcfd0f182e4258e4cf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "a7d2b73f-b510-4e9a-b7fc-70b3268eba7f",
+      "completedAt": 1796760469080,
+      "output": "/home/hatch/workspace/coingecko-hackathon/argus/demo/v3/s10-new.mp4",
+      "status": "completed",
+      "revision": "e5b52dac-f78a-436e-80e5-3f2ed813446f"
+    },
+    "retainedRevisions": [
+      "e5b52dac-f78a-436e-80e5-3f2ed813446f",
+      "ef6192ed-8d9d-4d05-b800-0b8cec7b46a3"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
