@@ -1,59 +1,85 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Argus - Cek Token Solana</title>
+<title>Argus - Solana Token Check</title>
 <style>
   :root {
-    --bg: #FFF9EF;
-    --panel: #FFFFFF;
-    --ink: #1F2937;
-    --muted: #6B7280;
-    --border: #E5E7EB;
-    --teal: #0D9488;
-    --orange: #EA580C;
-    --purple: #7C3AED;
-    --red: #DC2626;
-    --green: #15803D;
+    --bg: #0B0D0E;
+    --panel: #121518;
+    --panel-2: #171B1E;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.14);
+    --ink: #EDEFF1;
+    --muted: #9BA4AB;
+    --faint: #6B747B;
+    --gold: #D8A24A;
+    --gold-soft: rgba(216, 162, 74, 0.12);
+    --gold-ink: #171207;
+    --go: #34D399;
+    --caution: #FBBF24;
+    --block: #F87171;
+    --red-bg: rgba(248, 113, 113, 0.08);
+    --red-line: rgba(248, 113, 113, 0.35);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
+    background-image: radial-gradient(900px 340px at 50% -80px, rgba(216, 162, 74, 0.10), transparent 70%);
+    background-repeat: no-repeat;
     color: var(--ink);
-    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 16px;
-    line-height: 1.5;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
   header {
-    background: var(--teal);
-    color: #fff;
-    padding: 28px 20px 22px;
+    border-bottom: 1px solid var(--line);
+    padding: 34px 20px 26px;
   }
-  header .wrap, main { max-width: 960px; margin: 0 auto; }
-  header h1 { margin: 0; font-size: 34px; letter-spacing: 0.5px; }
-  header p { margin: 6px 0 0; opacity: 0.95; font-size: 17px; }
+  header .wrap, main { max-width: 1000px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand svg { flex: none; }
+  .brand h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .brand h1 span { color: var(--gold); }
+  header p { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 640px; }
   header .badge {
     display: inline-block;
-    margin-top: 12px;
-    background: rgba(255,255,255,0.18);
-    border: 1px solid rgba(255,255,255,0.5);
+    margin-top: 16px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
     border-radius: 999px;
-    padding: 4px 12px;
-    font-size: 13px;
+    padding: 5px 13px;
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
   }
-  main { padding: 20px 16px 40px; }
+  header .badge b { color: var(--ink); font-weight: 600; }
+  main { padding: 26px 20px 44px; }
   .card {
     background: var(--panel);
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 20px;
-    margin-bottom: 18px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    padding: 22px 24px;
+    margin-bottom: 16px;
   }
-  .card h2 { margin: 0 0 12px; font-size: 20px; }
-  .card h3 { margin: 18px 0 8px; font-size: 17px; }
+  .eyebrow {
+    margin: 0 0 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .token-name { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
   .hidden { display: none !important; }
   .muted { color: var(--muted); }
   .small { font-size: 13px; }
@@ -61,131 +87,159 @@
   #query {
     flex: 1;
     min-width: 220px;
-    font-size: 18px;
+    font-size: 17px;
     padding: 14px 16px;
-    border: 2px solid var(--teal);
+    border: 1px solid var(--line-strong);
     border-radius: 10px;
     outline: none;
+    background: var(--bg);
+    color: var(--ink);
   }
-  #query:focus { border-color: var(--purple); }
+  #query::placeholder { color: var(--faint); }
+  #query:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(216, 162, 74, 0.18); }
   button {
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 700;
     padding: 14px 22px;
     border: none;
     border-radius: 10px;
     cursor: pointer;
-    color: #fff;
   }
-  button:disabled { opacity: 0.55; cursor: wait; }
-  #btn-check { background: var(--teal); }
-  #btn-scout { background: var(--purple); }
-  .hint { margin: 10px 0 0; }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  #btn-check { background: var(--gold); color: var(--gold-ink); }
+  #btn-check:hover { filter: brightness(1.08); }
+  #btn-scout {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+  }
+  #btn-scout:hover { border-color: var(--gold); color: var(--gold); }
+  .hint { margin: 12px 0 0; }
   .warn {
-    background: #FEF3C7;
-    border: 1px solid #FCD34D;
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-top: 14px;
+    border-left: 3px solid var(--gold);
+    background: var(--gold-soft);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    margin-top: 16px;
     font-size: 14px;
+    color: var(--ink);
   }
-  .error-card { border-color: #FCA5A5; background: #FEF2F2; }
+  .warn b { color: var(--gold); }
+  .error-card { border-color: var(--red-line); background: var(--red-bg); }
+  .error-card .eyebrow { color: var(--block); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
   .stat {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-  }
-  .stat .label { font-size: 13px; color: var(--muted); }
-  .stat .value { font-size: 20px; font-weight: 700; margin-top: 2px; }
-  .stat .sub { font-size: 13px; color: var(--muted); }
-  .verdict {
-    display: inline-block;
-    font-size: 22px;
-    font-weight: 800;
-    padding: 6px 16px;
-    border-radius: 999px;
-    color: #fff;
-  }
-  .verdict.GO { background: var(--teal); }
-  .verdict.CAUTION { background: var(--orange); }
-  .verdict.BLOCK { background: var(--red); }
-  .score-wrap { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
-  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-  .check-card {
-    border: 1px solid var(--border);
-    border-left: 6px solid var(--teal);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
     border-radius: 10px;
     padding: 14px;
-    background: var(--bg);
   }
-  .check-card h4 { margin: 0 0 4px; font-size: 16px; }
-  .check-card .pts { font-weight: 800; color: var(--purple); }
-  .check-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
-  .na { color: var(--muted); font-style: italic; }
+  .stat .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stat .value { font-size: 21px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .stat .sub { font-size: 12.5px; color: var(--faint); margin-top: 2px; }
+  .verdict {
+    display: inline-block;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 7px 18px;
+    border-radius: 999px;
+    color: #0B0D0E;
+  }
+  .verdict.GO { background: var(--go); }
+  .verdict.CAUTION { background: var(--caution); }
+  .verdict.BLOCK { background: var(--block); }
+  .score-wrap { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .check-card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    background: var(--panel-2);
+  }
+  .check-card h4 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+  .check-card .pts { font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .check-card ul { margin: 10px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
+  .check-card ul li { margin-bottom: 3px; }
+  .na { color: var(--faint); font-style: italic; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-size: 13px; }
+  th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .table-wrap { overflow-x: auto; }
   pre.memo {
     white-space: pre-wrap;
     word-break: break-word;
-    background: #111827;
-    color: #F9FAFB;
+    background: #0D1117;
+    color: #E6E9EC;
+    border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 16px;
+    padding: 18px;
     font-size: 13px;
+    line-height: 1.6;
     max-height: 520px;
     overflow-y: auto;
     margin: 0;
   }
-  .mono { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 13px; word-break: break-all; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, "DejaVu Sans Mono", monospace; font-size: 13px; word-break: break-all; }
+  a { color: var(--gold); }
   .history-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    padding: 10px 4px;
-    border-bottom: 1px solid var(--border);
+    padding: 12px 6px;
+    border-bottom: 1px solid var(--line);
     cursor: pointer;
+    border-radius: 8px;
   }
-  .history-item:hover { background: var(--bg); }
+  .history-item:hover { background: rgba(255, 255, 255, 0.03); }
   .chip {
     display: inline-block;
     min-width: 52px;
     text-align: center;
     font-weight: 800;
     border-radius: 999px;
-    padding: 2px 10px;
-    color: #fff;
+    padding: 3px 12px;
+    color: #0B0D0E;
     font-size: 14px;
+    font-variant-numeric: tabular-nums;
   }
-  .chip.GO { background: var(--teal); }
-  .chip.CAUTION { background: var(--orange); }
-  .chip.BLOCK { background: var(--red); }
+  .chip.GO { background: var(--go); }
+  .chip.CAUTION { background: var(--caution); }
+  .chip.BLOCK { background: var(--block); }
   .pool {
-    border: 1px solid var(--border);
+    border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 14px;
+    padding: 16px;
     margin-bottom: 10px;
-    background: var(--bg);
+    background: var(--panel-2);
   }
-  .pool h4 { margin: 0 0 6px; }
-  .pool .row { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .pool h4 { margin: 0 0 8px; font-size: 15px; }
+  .pool .row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .pool .row b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
   .mini-btn {
-    font-size: 14px;
-    padding: 8px 14px;
-    background: var(--orange);
-    margin-top: 8px;
+    font-size: 13.5px;
+    padding: 9px 16px;
+    background: var(--gold);
+    color: var(--gold-ink);
+    margin-top: 10px;
   }
   .src { font-size: 13px; color: var(--muted); }
-  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 8px 0 24px; }
+  .result-list { margin: 0; padding-left: 18px; }
+  .result-list li { margin-bottom: 8px; color: var(--muted); }
+  .result-list li b, .result-list li strong { color: var(--ink); font-weight: 600; }
+  footer { text-align: center; color: var(--faint); font-size: 13px; padding: 10px 0 26px; line-height: 1.7; }
   .spinner {
     display: inline-block;
-    width: 18px; height: 18px;
-    border: 3px solid var(--border);
-    border-top-color: var(--teal);
+    width: 16px; height: 16px;
+    border: 2px solid var(--line-strong);
+    border-top-color: var(--gold);
     border-radius: 50%;
     animation: spin 1s linear infinite;
     vertical-align: -3px;
@@ -197,55 +251,62 @@
 <body>
 <header>
   <div class="wrap">
-    <h1>Argus</h1>
-    <p>The hundred-eyed watcher of Solana tokens. Tempel ticker atau contract address, klik Cek, dan memo due-diligence muncul.</p>
-    <span class="badge" id="key-badge">Memeriksa status kunci Analyst...</span>
+    <div class="brand">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <circle cx="22" cy="22" r="20" stroke="#D8A24A" stroke-width="1.5"/>
+        <circle cx="22" cy="22" r="12" stroke="#D8A24A" stroke-width="1.5" opacity="0.55"/>
+        <circle cx="22" cy="22" r="5" fill="#D8A24A"/>
+      </svg>
+      <h1>Arg<span>us</span></h1>
+    </div>
+    <p>The hundred-eyed watcher of Solana tokens. Paste a ticker or contract address, run a check, and get a scored due-diligence memo.</p>
+    <span class="badge" id="key-badge">Checking Analyst key status…</span>
   </div>
 </header>
 
 <main>
   <section class="card">
     <div class="input-row">
-      <input id="query" type="text" placeholder="Contoh: SOL, BONK, atau alamat mint Solana..." autocomplete="off" spellcheck="false">
-      <button id="btn-check" type="button">Cek</button>
-      <button id="btn-scout" type="button">Scout pool baru</button>
+      <input id="query" type="text" placeholder="SOL, BONK, or a Solana mint address…" autocomplete="off" spellcheck="false">
+      <button id="btn-check" type="button">Check</button>
+      <button id="btn-scout" type="button">Scout new pools</button>
     </div>
-    <p class="hint muted">Satu pengecekan memakai data live CoinGecko dan Solana RPC. Tanpa kunci Analyst, satu memo memakan waktu sekitar 3-5 menit karena rate limit public API (maks 4 call per menit).</p>
-    <div class="warn">Argus tidak pernah meminta private key atau seed phrase. Jangan pernah menempelkan kunci apa pun di sini, hanya ticker atau alamat mint publik.</div>
+    <p class="hint muted">One check uses live CoinGecko and Solana RPC data. Without an Analyst key, a memo takes about 3–5 minutes under the public API rate limit (max 4 calls per minute).</p>
+    <div class="warn"><b>Never share a key here.</b> Argus never asks for a private key or seed phrase. Paste only a ticker or a public mint address.</div>
   </section>
 
   <section id="progress" class="card hidden">
-    <h2><span class="spinner"></span><span id="progress-title">Mengecek token...</span></h2>
-    <p id="progress-text" class="muted">Menghubungi CoinGecko...</p>
+    <p class="eyebrow"><span class="spinner"></span><span id="progress-title">Checking token…</span></p>
+    <p id="progress-text" class="muted">Contacting CoinGecko…</p>
     <p class="small muted" id="progress-time"></p>
   </section>
 
   <section id="error" class="card error-card hidden">
-    <h2>Terjadi kesalahan</h2>
+    <p class="eyebrow">Something went wrong</p>
     <p id="error-text"></p>
   </section>
 
   <section id="result" class="hidden"></section>
 
   <section id="scout" class="card hidden">
-    <h2>Pool Solana terbaru</h2>
+    <p class="eyebrow">Newest Solana pools</p>
     <p class="muted small" id="scout-meta"></p>
     <div id="scout-list"></div>
   </section>
 
   <section class="card">
-    <h2>Memo yang sudah dibuat</h2>
-    <div id="history-list"><p class="muted">Memuat riwayat...</p></div>
+    <p class="eyebrow">Saved memos</p>
+    <div id="history-list"><p class="muted">Loading history…</p></div>
   </section>
 
   <section class="card hidden" id="memo-viewer">
-    <h2 id="memo-title">Memo</h2>
+    <p class="eyebrow" id="memo-title">Memo</p>
     <pre class="memo" id="memo-text"></pre>
   </section>
 
   <footer>
     Data provided by CoinGecko. Solana RPC: api.mainnet-beta.solana.com.<br>
-    Memo ini riset otomatis untuk demo hackathon, bukan saran keuangan. Verifikasi sendiri sebelum mengambil keputusan.
+    Memos are automated research for a hackathon demo, not financial advice. Verify before deciding.
   </footer>
 </main>
 
@@ -293,15 +354,15 @@ function fmtNum(value) {
 
 function show(value, formatter) {
   if (value === null || value === undefined) {
-    return '<span class="na">tidak tersedia</span>';
+    return '<span class="na">Unavailable</span>';
   }
   return esc(formatter ? formatter(value) : value);
 }
 
 function verdictColor(verdict) {
-  if (verdict === "GO") return "#0D9488";
-  if (verdict === "CAUTION") return "#EA580C";
-  return "#DC2626";
+  if (verdict === "GO") return "#34D399";
+  if (verdict === "CAUTION") return "#FBBF24";
+  return "#F87171";
 }
 
 function gaugeSvg(score, verdict) {
@@ -310,12 +371,12 @@ function gaugeSvg(score, verdict) {
   var filled = total * Math.max(0, Math.min(100, s)) / 100;
   var color = verdictColor(verdict);
   return '' +
-    '<svg width="200" height="120" viewBox="0 0 200 120" role="img" aria-label="Skor ' + s + ' dari 100">' +
-    '<path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#E5E7EB" stroke-width="16" stroke-linecap="round"/>' +
+    '<svg width="200" height="120" viewBox="0 0 200 120" role="img" aria-label="Score ' + s + ' of 100">' +
+    '<path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="16" stroke-linecap="round"/>' +
     '<path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="' + color + '" stroke-width="16" stroke-linecap="round" ' +
     'stroke-dasharray="' + total.toFixed(2) + '" stroke-dashoffset="' + (total - filled).toFixed(2) + '"/>' +
-    '<text x="100" y="88" text-anchor="middle" font-size="34" font-weight="800" fill="#1F2937">' + s + '</text>' +
-    '<text x="100" y="108" text-anchor="middle" font-size="13" fill="#6B7280">dari 100</text>' +
+    '<text x="100" y="88" text-anchor="middle" font-size="34" font-weight="800" fill="#EDEFF1">' + s + '</text>' +
+    '<text x="100" y="108" text-anchor="middle" font-size="13" fill="#9BA4AB">of 100</text>' +
     '</svg>';
 }
 
@@ -336,7 +397,7 @@ function renderResult(d) {
   var holders = d.holders || {};
   var html = '';
 
-  html += '<div class="card"><h2>' + esc(d.name || "Token tidak dikenal") + ' (' + esc((d.symbol || "?").toUpperCase()) + ')</h2>';
+  html += '<div class="card"><p class="token-name">' + esc(d.name || "Unknown token") + ' (' + esc((d.symbol || "?").toUpperCase()) + ')</p>';
   html += '<p class="muted">Input: <span class="mono">' + esc(d.raw_input) + '</span> (' + esc(d.input_kind) + ')</p>';
   if (d.mint_address) {
     html += '<p>Mint: <span class="mono">' + esc(d.mint_address) + '</span></p>';
@@ -344,32 +405,32 @@ function renderResult(d) {
   if (d.mint_note) {
     html += '<p class="small muted">' + esc(d.mint_note) + '</p>';
   }
-  html += '<p class="small muted">Dibuat: ' + esc(d.generated_at_utc) + ' UTC. Kunci Analyst: ' + (d.key_active ? 'aktif' : 'tidak aktif') + '.</p></div>';
+  html += '<p class="small muted">Generated: ' + esc(d.generated_at_utc) + ' UTC. Analyst key: ' + (d.key_active ? 'active' : 'inactive') + '.</p></div>';
 
-  html += '<div class="card"><h2>Skor dan keputusan</h2><div class="score-wrap">';
+  html += '<div class="card"><p class="eyebrow">Score and verdict</p><div class="score-wrap">';
   html += '<div>' + gaugeSvg(s.final, s.verdict) + '</div>';
   html += '<div><span class="verdict ' + esc(s.verdict || "BLOCK") + '">' + esc(s.verdict || "BLOCK") + '</span>';
-  html += '<p style="margin:10px 0 0">' + esc(s.reason || "") + '</p>';
-  html += '<p class="muted small">Skor mentah ' + esc(s.raw) + ' / 100. Batas: 85-100 GO, 55-84 CAUTION, di bawah 55 BLOCK.</p>';
+  html += '<p style="margin:12px 0 0">' + esc(s.reason || "") + '</p>';
+  html += '<p class="muted small">Raw score ' + esc(s.raw) + ' / 100. Bands: 85–100 GO, 55–84 CAUTION, below 55 BLOCK.</p>';
   (s.cap_notes || []).forEach(function (cap) {
-    html += '<p class="small">Batas diterapkan: ' + esc(cap) + '</p>';
+    html += '<p class="small">Cap applied: ' + esc(cap) + '</p>';
   });
   html += '</div></div></div>';
 
-  html += '<div class="card"><h2>Data market</h2><div class="grid">';
-  html += statHtml("Harga", show(m.price_usd, fmtPrice), "CoinGecko /coins/{id}");
+  html += '<div class="card"><p class="eyebrow">Market data</p><div class="grid">';
+  html += statHtml("Price", show(m.price_usd, fmtPrice), "CoinGecko /coins/{id}");
   html += statHtml("Market cap", show(m.market_cap_usd, fmtUsd), "CoinGecko /coins/{id}");
   html += statHtml("FDV", show(m.fdv_usd, fmtUsd), "CoinGecko /coins/{id}");
-  html += statHtml("Volume 24 jam", show(m.volume_24h_usd, fmtUsd), "CoinGecko /coins/{id}");
-  html += statHtml("Perubahan 24 jam", show(m.change_24h_pct, fmtPct), "CoinGecko /coins/{id}");
-  html += statHtml("Perubahan 7 hari", show(m.change_7d_pct, fmtPct), "market_chart 30 hari");
-  html += statHtml("Perubahan 30 hari", show(m.change_30d_pct, fmtPct), "market_chart 30 hari");
+  html += statHtml("24h volume", show(m.volume_24h_usd, fmtUsd), "CoinGecko /coins/{id}");
+  html += statHtml("24h change", show(m.change_24h_pct, fmtPct), "CoinGecko /coins/{id}");
+  html += statHtml("7d change", show(m.change_7d_pct, fmtPct), "30-day market chart");
+  html += statHtml("30d change", show(m.change_30d_pct, fmtPct), "30-day market chart");
   html += statHtml("ATH", show(m.ath_usd, fmtPrice), show(m.ath_change_pct, fmtPct));
   html += '</div>';
-  html += '<p class="small muted">Supply beredar: ' + show(m.circulating_supply, fmtNum) + ' | Total supply: ' + show(m.total_supply, fmtNum) + ' | Max supply: ' + show(m.max_supply, fmtNum) + ' (CoinGecko /coins/{id})</p>';
+  html += '<p class="small muted">Circulating supply: ' + show(m.circulating_supply, fmtNum) + ' | Total supply: ' + show(m.total_supply, fmtNum) + ' | Max supply: ' + show(m.max_supply, fmtNum) + ' (CoinGecko /coins/{id})</p>';
   html += '</div>';
 
-  html += '<div class="card"><h2>Lima pemeriksaan</h2><div class="check-grid">';
+  html += '<div class="card"><p class="eyebrow">Five checks</p><div class="check-grid">';
   (s.breakdown || []).forEach(function (b) {
     html += '<div class="check-card"><h4>' + esc(b.label) + '</h4>';
     html += '<div><span class="pts">' + esc(b.points) + ' / ' + esc(b.max) + '</span></div>';
@@ -378,111 +439,111 @@ function renderResult(d) {
       b.notes.forEach(function (n) { html += '<li>' + esc(n) + '</li>'; });
       html += '</ul>';
     } else {
-      html += '<p class="na">tidak ada catatan</p>';
+      html += '<p class="na">No notes</p>';
     }
     html += '</div>';
   });
   html += '</div></div>';
 
   if (ohlc.candles) {
-    html += '<div class="card"><h2>Volatilitas 7 hari</h2><div class="grid">';
-    html += statHtml("Candle", show(ohlc.candles, fmtNum), "CoinGecko /coins/{id}/ohlc, 4 jam");
-    html += statHtml("Naik harian terbesar", show(ohlc.max_up_pct, fmtPct), "");
-    html += statHtml("Turun harian terbesar", show(ohlc.max_down_pct, fmtPct), "");
-    html += statHtml("Range harian terlebar", show(ohlc.max_range_pct, fmtPct), "rata-rata " + show(ohlc.avg_range_pct, fmtPct));
-    html += statHtml("Posisi di range 7 hari", show(ohlc.position_in_range_pct, function (v) { return v.toFixed(0) + "%"; }), "antara " + show(ohlc.low_7d_usd, fmtPrice) + " dan " + show(ohlc.high_7d_usd, fmtPrice));
+    html += '<div class="card"><p class="eyebrow">7-day volatility</p><div class="grid">';
+    html += statHtml("Candles", show(ohlc.candles, fmtNum), "CoinGecko /coins/{id}/ohlc, 4h");
+    html += statHtml("Largest daily gain", show(ohlc.max_up_pct, fmtPct), "");
+    html += statHtml("Largest daily drop", show(ohlc.max_down_pct, fmtPct), "");
+    html += statHtml("Widest daily range", show(ohlc.max_range_pct, fmtPct), "avg " + show(ohlc.avg_range_pct, fmtPct));
+    html += statHtml("Position in 7-day range", show(ohlc.position_in_range_pct, function (v) { return v.toFixed(0) + "%"; }), "between " + show(ohlc.low_7d_usd, fmtPrice) + " and " + show(ohlc.high_7d_usd, fmtPrice));
     html += '</div></div>';
   }
 
   var cat = why.category, glob = why.global, gl = why.gainers_losers, tr = why.trending;
-  html += '<div class="card"><h2>Kenapa harganya bergerak</h2><ul>';
-  html += '<li>Token 24 jam / 7 hari / 30 hari: ' + show(m.change_24h_pct, fmtPct) + ' / ' + show(m.change_7d_pct, fmtPct) + ' / ' + show(m.change_30d_pct, fmtPct) + '</li>';
+  html += '<div class="card"><p class="eyebrow">Why it moved</p><ul class="result-list">';
+  html += '<li>Token 24h / 7d / 30d: ' + show(m.change_24h_pct, fmtPct) + ' / ' + show(m.change_7d_pct, fmtPct) + ' / ' + show(m.change_30d_pct, fmtPct) + '</li>';
   if (cat) {
-    html += '<li>Kategori ' + esc(cat.name) + ' 24 jam: ' + show(cat.market_cap_change_24h_pct, fmtPct) + ' (volume 24 jam ' + show(cat.volume_24h_usd, fmtUsd) + ')</li>';
+    html += '<li>Category ' + esc(cat.name) + ', 24h: ' + show(cat.market_cap_change_24h_pct, fmtPct) + ' (24h volume ' + show(cat.volume_24h_usd, fmtUsd) + ')</li>';
   } else {
-    html += '<li>Konteks kategori: <span class="na">tidak tersedia</span></li>';
+    html += '<li>Category context: <span class="na">Unavailable</span></li>';
   }
   if (glob) {
-    html += '<li>Seluruh market 24 jam: ' + show(glob.market_cap_change_24h_pct, fmtPct) + '; dominasi BTC ' + show(glob.btc_dominance_pct, function (v) { return v.toFixed(2) + "%"; }) + '; fear and greed ' + esc(glob.fear_greed_value) + ' (' + esc(glob.fear_greed_sentiment || "tidak tersedia") + ')</li>';
+    html += '<li>Whole market, 24h: ' + show(glob.market_cap_change_24h_pct, fmtPct) + '; BTC dominance ' + show(glob.btc_dominance_pct, function (v) { return v.toFixed(2) + "%"; }) + '; fear and greed ' + esc(glob.fear_greed_value) + ' (' + esc(glob.fear_greed_sentiment || "Unavailable") + ')</li>';
   } else {
-    html += '<li>Konteks market global: <span class="na">tidak tersedia</span></li>';
+    html += '<li>Global market context: <span class="na">Unavailable</span></li>';
   }
   if (gl && gl.side) {
-    html += '<li>Masuk 30 besar ' + esc(gl.side.replace("top_", "")) + ' hari ini (24 jam ' + show(gl.change_24h_pct, fmtPct) + ')</li>';
+    html += '<li>In today\'s top 30 ' + esc(gl.side.replace("top_", "")) + ' (24h ' + show(gl.change_24h_pct, fmtPct) + ')</li>';
   } else {
-    html += '<li>Tidak masuk 30 besar gainers atau losers hari ini.</li>';
+    html += '<li>Not in today\'s top 30 gainers or losers.</li>';
   }
   if (tr && tr.is_trending) {
-    html += '<li>Trending di pencarian CoinGecko hari ini (peringkat ' + esc(tr.rank) + ').</li>';
+    html += '<li>Trending in CoinGecko search today (rank ' + esc(tr.rank) + ').</li>';
   } else {
-    html += '<li>Tidak trending di pencarian CoinGecko hari ini.</li>';
+    html += '<li>Not trending in CoinGecko search today.</li>';
   }
-  html += '<li><strong>Bacaan:</strong> ' + esc(why.read || "") + '</li>';
+  html += '<li><strong>Reading:</strong> ' + esc(why.read || "") + '</li>';
   html += '</ul></div>';
 
-  html += '<div class="card"><h2>Likuiditas onchain dan tempat dagang</h2>';
-  html += '<p>Reserve total di semua pool: <strong>' + show(oc.reserve_usd, fmtUsd) + '</strong>' +
+  html += '<div class="card"><p class="eyebrow">Onchain liquidity and venues</p>';
+  html += '<p>Total reserve across pools: <strong>' + show(oc.reserve_usd, fmtUsd) + '</strong>' +
     (oc.reserve_usd !== null && oc.reserve_usd !== undefined
-      ? ' (' + (oc.reserve_usd >= 250000 ? 'dalam, di atas $250K' : oc.reserve_usd >= 10000 ? 'wajar, $10K-250K' : 'tipis, di bawah $10K') + ')'
-      : ' (CoinGecko /onchain/.../tokens/{address} mengembalikan HTTP ' + esc(oc.status) + ' di run ini)') + '</p>';
+      ? ' (' + (oc.reserve_usd >= 250000 ? 'deep, above $250K' : oc.reserve_usd >= 10000 ? 'healthy, $10K–$250K' : 'thin, below $10K') + ')'
+      : ' (CoinGecko /onchain/.../tokens/{address} returned HTTP ' + esc(oc.status) + ' on this run)') + '</p>';
   if (tick.count) {
-    html += '<p>Tickers di halaman 1: ' + esc(tick.count) + ' (' + esc(tick.trusted_green || 0) + ' terpercaya hijau, ' + esc(tick.stale || 0) + ' basi, ' + esc(tick.anomaly || 0) + ' anomali). Median spread: ' + show(tick.median_spread_pct, function (v) { return v.toFixed(2) + "%"; }) + '</p>';
+    html += '<p>Tickers on page 1: ' + esc(tick.count) + ' (' + esc(tick.trusted_green || 0) + ' trusted green, ' + esc(tick.stale || 0) + ' stale, ' + esc(tick.anomaly || 0) + ' anomaly). Median spread: ' + show(tick.median_spread_pct, function (v) { return v.toFixed(2) + "%"; }) + '</p>';
     if (tick.top && tick.top.length) {
-      html += '<div class="table-wrap"><table><tr><th>Venue</th><th>Pasangan</th><th>Volume 24 jam</th><th>Trust</th><th>Spread</th></tr>';
+      html += '<div class="table-wrap"><table><tr><th>Venue</th><th>Pair</th><th>24h volume</th><th>Trust</th><th>Spread</th></tr>';
       tick.top.forEach(function (v) {
-        html += '<tr><td>' + esc(v.market) + '</td><td>' + esc(v.base) + '/' + esc(v.target) + '</td><td>' + show(v.volume_usd, fmtUsd) + '</td><td>' + esc(v.trust_score || "tidak tersedia") + '</td><td>' + show(v.spread_pct, function (x) { return x.toFixed(2) + "%"; }) + '</td></tr>';
+        html += '<tr><td>' + esc(v.market) + '</td><td>' + esc(v.base) + '/' + esc(v.target) + '</td><td>' + show(v.volume_usd, fmtUsd) + '</td><td>' + esc(v.trust_score || "Unavailable") + '</td><td>' + show(v.spread_pct, function (x) { return x.toFixed(2) + "%"; }) + '</td></tr>';
       });
       html += '</table></div>';
-      html += '<p class="src">Sumber: ' + esc(tick.source || "CoinGecko /coins/{id}/tickers") + '</p>';
+      html += '<p class="src">Source: ' + esc(tick.source || "CoinGecko /coins/{id}/tickers") + '</p>';
     }
   } else {
-    html += '<p><span class="na">Data venue tidak tersedia.</span></p>';
+    html += '<p><span class="na">Venue data unavailable.</span></p>';
   }
   html += '</div>';
 
-  html += '<div class="card"><h2>Pemeriksaan mint Solana (RPC publik, sumber kedua independen)</h2>';
-  html += '<p>Mint: <span class="mono">' + esc(d.mint_address || "tidak diketahui") + '</span></p>';
+  html += '<div class="card"><p class="eyebrow">Solana mint checks (public RPC, independent second source)</p>';
+  html += '<p>Mint: <span class="mono">' + esc(d.mint_address || "unknown") + '</span></p>';
   if (rpc.error) {
-    html += '<p><span class="na">Info mint tidak tersedia: ' + esc(rpc.error) + '</span></p>';
+    html += '<p><span class="na">Mint info unavailable: ' + esc(rpc.error) + '</span></p>';
   } else {
-    html += '<ul>';
-    html += '<li>Program: ' + esc(rpc.program || "tidak tersedia") + (rpc.owner_program ? ' (<span class="mono">' + esc(rpc.owner_program) + '</span>)' : '') + '</li>';
+    html += '<ul class="result-list">';
+    html += '<li>Program: ' + esc(rpc.program || "Unavailable") + (rpc.owner_program ? ' (<span class="mono">' + esc(rpc.owner_program) + '</span>)' : '') + '</li>';
     html += '<li>Decimals: ' + esc(rpc.decimals) + '</li>';
-    html += '<li>Supply mentah (RPC): ' + show(rpc.supply_raw, fmtNum) + '</li>';
-    html += '<li>Mint authority: <strong>' + esc(rpc.mint_authority || "null (dicabut)") + '</strong></li>';
-    html += '<li>Freeze authority: <strong>' + esc(rpc.freeze_authority || "null (dicabut)") + '</strong></li>';
+    html += '<li>Raw supply (RPC): ' + show(rpc.supply_raw, fmtNum) + '</li>';
+    html += '<li>Mint authority: <strong>' + esc(rpc.mint_authority || "null (renounced)") + '</strong></li>';
+    html += '<li>Freeze authority: <strong>' + esc(rpc.freeze_authority || "null (renounced)") + '</strong></li>';
     if (rpc.extensions && rpc.extensions.length) {
-      html += '<li>Ekstensi Token-2022: ' + esc(rpc.extensions.join(", ")) + '</li>';
+      html += '<li>Token-2022 extensions: ' + esc(rpc.extensions.join(", ")) + '</li>';
     }
     html += '</ul>';
-    html += '<p class="src">Sumber: Solana RPC getAccountInfo, api.mainnet-beta.solana.com</p>';
+    html += '<p class="src">Source: Solana RPC getAccountInfo, api.mainnet-beta.solana.com</p>';
   }
   if (d.supply_note) {
     html += '<p><strong>' + esc(d.supply_note) + '</strong></p>';
   }
   html += '</div>';
 
-  html += '<div class="card"><h2>Konsentrasi holder</h2>';
+  html += '<div class="card"><p class="eyebrow">Holder concentration</p>';
   if (holders.top10_share_pct !== null && holders.top10_share_pct !== undefined) {
-    html += '<p>Top 10 holder: <strong>' + holders.top10_share_pct.toFixed(1) + '%</strong> dari supply (total supply dipakai: ' + show(holders.total_supply, fmtNum) + ', ' + esc(holders.total_supply_source || "") + ')</p>';
+    html += '<p>Top 10 holders: <strong>' + holders.top10_share_pct.toFixed(1) + '%</strong> of supply (total supply used: ' + show(holders.total_supply, fmtNum) + ', ' + esc(holders.total_supply_source || "") + ')</p>';
     if (holders.top5 && holders.top5.length) {
-      html += '<ul>';
+      html += '<ul class="result-list">';
       holders.top5.forEach(function (h) {
         html += '<li><span class="mono">' + esc(h.address) + '</span>: ' + show(h.ui_amount, fmtNum) + '</li>';
       });
       html += '</ul>';
     }
-    html += '<p class="src">' + esc(holders.note || "") + ' Sumber: Solana RPC getTokenLargestAccounts.</p>';
+    html += '<p class="src">' + esc(holders.note || "") + ' Source: Solana RPC getTokenLargestAccounts.</p>';
   } else {
-    html += '<p><span class="na">Porsi top 10 holder tidak tersedia.' + (holders.error ? ' Alasan: ' + esc(holders.error) : '') + '</span></p>';
-    html += '<p><span class="na">Top holders CoinGecko tidak tersedia via public API tanpa kunci (HTTP 401).</span></p>';
+    html += '<p><span class="na">Top 10 holder share unavailable.' + (holders.error ? ' Reason: ' + esc(holders.error) : '') + '</span></p>';
+    html += '<p><span class="na">CoinGecko top holders unavailable without an API key (HTTP 401).</span></p>';
   }
   html += '</div>';
 
   if (d.comparables && d.comparables.length) {
-    html += '<div class="card"><h2>Perbandingan token sejenis</h2>';
-    html += '<p class="src">' + esc(d.comparables_filter || "CoinGecko /coins/markets, kategori solana-ecosystem") + '. Stablecoin dikecualikan.</p>';
-    html += '<div class="table-wrap"><table><tr><th>Token</th><th>Harga</th><th>Market cap</th><th>FDV</th><th>Volume 24 jam</th><th>7 hari</th><th>30 hari</th></tr>';
+    html += '<div class="card"><p class="eyebrow">Comparable tokens</p>';
+    html += '<p class="src">' + esc(d.comparables_filter || "CoinGecko /coins/markets, solana-ecosystem category") + '. Stablecoins excluded.</p>';
+    html += '<div class="table-wrap"><table><tr><th>Token</th><th>Price</th><th>Market cap</th><th>FDV</th><th>24h volume</th><th>7d</th><th>30d</th></tr>';
     d.comparables.forEach(function (p) {
       html += '<tr><td>' + esc(p.name) + ' (' + esc(p.symbol) + ')</td><td>' + show(p.price_usd, fmtPrice) + '</td><td>' + show(p.market_cap_usd, fmtUsd) + '</td><td>' + show(p.fdv_usd, fmtUsd) + '</td><td>' + show(p.volume_24h_usd, fmtUsd) + '</td><td>' + show(p.change_7d_pct, fmtPct) + '</td><td>' + show(p.change_30d_pct, fmtPct) + '</td></tr>';
     });
@@ -490,25 +551,25 @@ function renderResult(d) {
   }
 
   if (d.unavailable && d.unavailable.length) {
-    html += '<div class="card"><h2>Tidak tersedia (dan alasannya)</h2><ul>';
+    html += '<div class="card"><p class="eyebrow">Unavailable (and why)</p><ul class="result-list">';
     d.unavailable.forEach(function (g) {
       html += '<li><strong>' + esc(g.item) + ':</strong> ' + esc(g.reason) + '</li>';
     });
     html += '</ul></div>';
   }
 
-  html += '<div class="card"><h2>Memo lengkap</h2>';
-  html += '<p class="small muted">Tersimpan di <span class="mono">' + esc(d.memo_file) + '</span>. <a href="/api/memo?file=' + encodeURIComponent(d.memo_file) + '" target="_blank" rel="noopener">Buka sebagai teks</a></p>';
+  html += '<div class="card"><p class="eyebrow">Full memo</p>';
+  html += '<p class="small muted">Saved to <span class="mono">' + esc(d.memo_file) + '</span>. <a href="/api/memo?file=' + encodeURIComponent(d.memo_file) + '" target="_blank" rel="noopener">Open as text</a></p>';
   html += '<pre class="memo" id="memo-inline"></pre></div>';
 
-  html += '<div class="card"><h2>Sumber (endpoint + waktu ambil UTC)</h2><ul class="src">';
+  html += '<div class="card"><p class="eyebrow">Sources (endpoint + UTC fetch time)</p><ul class="result-list src">';
   (d.sources || []).forEach(function (src) {
     html += '<li>' + esc(src.endpoint) + ' - HTTP ' + esc(src.status) + ' - ' + esc(src.fetched_at_utc) + '</li>';
   });
   html += '<li>Solana RPC api.mainnet-beta.solana.com - getAccountInfo + getTokenLargestAccounts</li>';
   html += '</ul>';
   var c = d.calls || {};
-  html += '<p class="small muted">Call CoinGecko di run ini: ' + esc(c.coingecko_made) + ' (cached: ' + esc(c.coingecko_cached) + ', rate limit: ' + esc(c.rate_limit_hits) + '). Call RPC: ' + esc(c.rpc_made) + ' (gagal: ' + esc(c.rpc_failed) + '). Pacing: maks 4 call CoinGecko per menit, jeda 15 detik.</p>';
+  html += '<p class="small muted">CoinGecko calls on this run: ' + esc(c.coingecko_made) + ' (cached: ' + esc(c.coingecko_cached) + ', rate limits: ' + esc(c.rate_limit_hits) + '). RPC calls: ' + esc(c.rpc_made) + ' (failed: ' + esc(c.rpc_failed) + '). Pacing: max 4 CoinGecko calls per minute, 15 s apart.</p>';
   html += '<p class="small muted">Data provided by CoinGecko.</p></div>';
 
   document.getElementById("result").innerHTML = html;
@@ -521,22 +582,27 @@ function renderResult(d) {
 function renderScout(data) {
   var list = document.getElementById("scout-list");
   var meta = document.getElementById("scout-meta");
-  meta.textContent = "Diambil: " + data.fetched_at_utc + " UTC. Sumber: CoinGecko /onchain/networks/solana/new_pools.";
+  meta.textContent = "Fetched: " + data.fetched_at_utc + " UTC. Source: CoinGecko /onchain/networks/solana/new_pools.";
   if (!data.pools || !data.pools.length) {
-    list.innerHTML = '<p><span class="na">Tidak ada pool yang dikembalikan' + (data.error ? ': ' + esc(data.error) : '.') + '</span></p>';
+    list.innerHTML = '<p><span class="na">No pools returned' + (data.error ? ': ' + esc(data.error) : '.') + '</span></p>';
   } else {
     var html = '';
     data.pools.forEach(function (p) {
-      html += '<div class="pool"><h4>' + esc(p.name || "pool tidak dikenal") + '</h4>';
-      html += '<div class="row"><span>Harga: ' + show(p.price_usd, fmtPrice) + '</span>';
-      html += '<span>FDV: ' + show(p.fdv_usd, fmtUsd) + '</span>';
-      html += '<span>Reserve: ' + show(p.reserve_usd, fmtUsd) + '</span>';
-      html += '<span>Volume 24 jam: ' + show(p.volume_h24_usd, fmtUsd) + '</span>';
-      html += '<span>Beli/jual 24 jam: ' + esc(p.buys_h24) + '/' + esc(p.sells_h24) + '</span>';
-      html += '<span>Laporan mencurigakan komunitas: ' + esc(p.community_sus_report) + '</span></div>';
+      html += '<div class="pool"><h4>' + esc(p.name || "Unknown pool") + '</h4>';
+      html += '<div class="row"><span>Price: <b>' + show(p.price_usd, fmtPrice) + '</b></span>';
+      html += '<span>FDV: <b>' + show(p.fdv_usd, fmtUsd) + '</b></span>';
+      html += '<span>Market cap: <b>' + show(p.market_cap_usd, fmtUsd) + '</b></span>';
+      html += '<span>Reserve: <b>' + show(p.reserve_usd, fmtUsd) + '</b></span>';
+      html += '<span>24h volume: <b>' + show(p.volume_h24_usd, fmtUsd) + '</b></span>';
+      html += '<span>24h change: <b>' + show(p.change_24h_pct, fmtPct) + '</b></span>';
+      html += '<span>Buys/sells 24h: <b>' + esc(p.buys_h24) + '/' + esc(p.sells_h24) + '</b></span>';
+      if (p.dex) {
+        html += '<span>DEX: <b>' + esc(p.dex) + '</b></span>';
+      }
+      html += '</div>';
       if (p.base_token_address) {
         html += '<p class="small muted">Token: <span class="mono">' + esc(p.base_token_address) + '</span></p>';
-        html += '<button type="button" class="mini-btn" data-mint="' + esc(p.base_token_address) + '">Cek token ini</button>';
+        html += '<button type="button" class="mini-btn" data-mint="' + esc(p.base_token_address) + '">Check this token</button>';
       }
       html += '</div>';
     });
@@ -556,7 +622,7 @@ function loadHistory() {
   fetch("/api/history").then(function (r) { return r.json(); }).then(function (data) {
     var list = document.getElementById("history-list");
     if (!data.memos || !data.memos.length) {
-      list.innerHTML = '<p class="muted">Belum ada memo. Cek satu token dulu.</p>';
+      list.innerHTML = '<p class="muted">No memos yet. Check a token first.</p>';
       return;
     }
     var html = '';
@@ -571,7 +637,7 @@ function loadHistory() {
       el.addEventListener("click", function () { openMemo(el.getAttribute("data-file")); });
     });
   }).catch(function () {
-    document.getElementById("history-list").innerHTML = '<p class="muted">Riwayat gagal dimuat.</p>';
+    document.getElementById("history-list").innerHTML = '<p class="muted">Could not load history.</p>';
   });
 }
 
@@ -599,15 +665,15 @@ function setBusy(busy) {
 function startCheck() {
   var query = document.getElementById("query").value.trim();
   if (!query) {
-    showError("Isi ticker atau alamat mint dulu (contoh: SOL atau alamat mint Solana).");
+    showError("Enter a ticker or mint address first (e.g. SOL or a Solana mint address).");
     return;
   }
   hideError();
   document.getElementById("result").classList.add("hidden");
   document.getElementById("scout").classList.add("hidden");
   document.getElementById("progress").classList.remove("hidden");
-  document.getElementById("progress-title").textContent = "Mengecek " + query + "...";
-  document.getElementById("progress-text").textContent = "Menghubungi CoinGecko...";
+  document.getElementById("progress-title").textContent = "Checking " + query + "…";
+  document.getElementById("progress-text").textContent = "Contacting CoinGecko…";
   setBusy(true);
   var started = Date.now();
   fetch("/api/check", {
@@ -616,13 +682,13 @@ function startCheck() {
     body: JSON.stringify({ query: query })
   }).then(function (r) { return r.json().then(function (d) { return { status: r.status, body: d }; }); }).then(function (res) {
     if (res.status === 409) {
-      showError(res.body.error || "Satu pengecekan sedang berjalan.");
+      showError(res.body.error || "A check is already running.");
       setBusy(false);
       document.getElementById("progress").classList.add("hidden");
       return;
     }
     if (res.status !== 202 || !res.body.job_id) {
-      showError(res.body.error || "Tidak bisa memulai pengecekan.");
+      showError(res.body.error || "Could not start the check.");
       setBusy(false);
       document.getElementById("progress").classList.add("hidden");
       return;
@@ -631,7 +697,7 @@ function startCheck() {
     pollTimer = setInterval(function () {
       fetch("/api/job/" + jobId).then(function (r) { return r.json(); }).then(function (job) {
         var elapsed = Math.round((Date.now() - started) / 1000);
-        document.getElementById("progress-time").textContent = "Berjalan " + elapsed + " detik. CoinGecko calls: " + (job.calls_made || 0) + ".";
+        document.getElementById("progress-time").textContent = "Running " + elapsed + " s. CoinGecko calls: " + (job.calls_made || 0) + ".";
         if (job.status === "done") {
           clearInterval(pollTimer);
           document.getElementById("progress").classList.add("hidden");
@@ -642,19 +708,19 @@ function startCheck() {
           clearInterval(pollTimer);
           document.getElementById("progress").classList.add("hidden");
           setBusy(false);
-          showError(job.error || "Pengecekan gagal.");
+          showError(job.error || "Check failed.");
         } else {
           document.getElementById("progress-text").textContent =
-            "Mengambil data CoinGecko dan Solana RPC (call ke-" + ((job.calls_made || 0) + 1) + ")...";
+            "Fetching CoinGecko and Solana RPC data (call #" + ((job.calls_made || 0) + 1) + ")…";
         }
       }).catch(function () {
-        document.getElementById("progress-text").textContent = "Menunggu server...";
+        document.getElementById("progress-text").textContent = "Waiting for server…";
       });
     }, 4000);
   }).catch(function (err) {
     document.getElementById("progress").classList.add("hidden");
     setBusy(false);
-    showError("Tidak bisa menghubungi server: " + err.message);
+    showError("Could not reach the server: " + err.message);
   });
 }
 
@@ -663,8 +729,8 @@ function startScout() {
   document.getElementById("result").classList.add("hidden");
   document.getElementById("scout").classList.add("hidden");
   document.getElementById("progress").classList.remove("hidden");
-  document.getElementById("progress-title").textContent = "Mencari pool terbaru...";
-  document.getElementById("progress-text").textContent = "Menghubungi CoinGecko new_pools...";
+  document.getElementById("progress-title").textContent = "Scouting newest pools…";
+  document.getElementById("progress-text").textContent = "Contacting CoinGecko new_pools…";
   setBusy(true);
   fetch("/api/scout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
     .then(function (r) { return r.json(); }).then(function (data) {
@@ -678,7 +744,7 @@ function startScout() {
     }).catch(function (err) {
       document.getElementById("progress").classList.add("hidden");
       setBusy(false);
-      showError("Tidak bisa menghubungi server: " + err.message);
+      showError("Could not reach the server: " + err.message);
     });
 }
 
@@ -700,10 +766,10 @@ document.getElementById("query").addEventListener("keydown", function (e) {
 
 fetch("/api/health").then(function (r) { return r.json(); }).then(function (h) {
   document.getElementById("key-badge").textContent =
-    "Kunci Analyst CoinGecko: " + (h.analyst_key ? "aktif" : "tidak aktif (public API)") +
-    " | Memo tersimpan: " + h.memos;
+    "CoinGecko Analyst key: " + (h.analyst_key ? "active" : "inactive (public API)") +
+    " | Saved memos: " + h.memos;
 }).catch(function () {
-  document.getElementById("key-badge").textContent = "Status kunci tidak dapat dimuat.";
+  document.getElementById("key-badge").textContent = "Key status could not be loaded.";
 });
 
 loadHistory();

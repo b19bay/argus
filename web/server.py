@@ -5,7 +5,7 @@ Run from the repo root:
     python web/server.py
 
 Then open http://127.0.0.1:8080/ in a browser. Paste a ticker or a
-Solana contract address, click Cek, and the memo appears. No private
+Solana contract address, click Check, and the memo appears. No private
 key or seed phrase is ever asked for, anywhere.
 
 The server reuses the agent pipeline in agent/ (analyze, render_memo,
@@ -122,7 +122,7 @@ def compute_read(report):
 
 def report_to_dict(report, calls, memo_text, memo_file):
     """Serialize a finished Report for the browser. None stays None,
-    so the UI can print 'tidak tersedia' instead of inventing a value.
+    so the UI can print 'Unavailable' instead of inventing a value.
     """
     score = report.score or {}
     market = report.market or {}
@@ -340,9 +340,9 @@ def run_check_job(job_id, query):
         ):
             job["status"] = "error"
             job["error"] = (
-                "Input %r tidak dapat dikenali sebagai token apa pun. "
-                "Coba ticker yang benar (mis. SOL) atau alamat mint "
-                "Solana yang lengkap." % query
+                "Input %r could not be recognized as any token. "
+                "Try a correct ticker (e.g. SOL) or a full "
+                "Solana mint address." % query
             )
             return
         memo_text, memo_file = save_memo(report, calls)
@@ -350,7 +350,7 @@ def run_check_job(job_id, query):
         job["status"] = "done"
     except Exception as exc:  # noqa: BLE001 - surfaced to the browser
         job["status"] = "error"
-        job["error"] = "Pengecekan gagal: %s" % exc
+        job["error"] = "Check failed: %s" % exc
     finally:
         job["finished_at"] = utcnow_iso()
         job["calls_made"] = client.calls_made
@@ -396,7 +396,7 @@ class Handler(BaseHTTPRequestHandler):
                 with open(index_path, "rb") as handle:
                     self._send_html(200, handle.read())
             except OSError:
-                self._send_json(500, {"error": "index.html tidak ditemukan"})
+                self._send_json(500, {"error": "index.html not found"})
             return
         if path == "/api/health":
             self._send_json(200, {
@@ -414,17 +414,17 @@ class Handler(BaseHTTPRequestHandler):
             query = parse_qs(parsed.query)
             name = (query.get("file") or [""])[0]
             if not MEMO_FILE_RE.match(name):
-                self._send_json(400, {"error": "nama file tidak valid"})
+                self._send_json(400, {"error": "invalid file name"})
                 return
             memo_path = os.path.realpath(os.path.join(MEMO_DIR, name))
             if not memo_path.startswith(os.path.realpath(MEMO_DIR)):
-                self._send_json(400, {"error": "nama file tidak valid"})
+                self._send_json(400, {"error": "invalid file name"})
                 return
             try:
                 with open(memo_path, "r", encoding="utf-8") as handle:
                     text = handle.read()
             except OSError:
-                self._send_json(404, {"error": "memo tidak ditemukan"})
+                self._send_json(404, {"error": "memo not found"})
                 return
             self._send_json(200, {"file": name, "text": text})
             return
@@ -433,7 +433,7 @@ class Handler(BaseHTTPRequestHandler):
             with JOBS_LOCK:
                 job = JOBS.get(job_id)
             if not job:
-                self._send_json(404, {"error": "job tidak ditemukan"})
+                self._send_json(404, {"error": "job not found"})
                 return
             client = job.get("client")
             payload = {
@@ -453,7 +453,7 @@ class Handler(BaseHTTPRequestHandler):
                 payload["error"] = job.get("error")
             self._send_json(200, payload)
             return
-        self._send_json(404, {"error": "rute tidak dikenal"})
+        self._send_json(404, {"error": "unknown route"})
 
     def do_POST(self):  # noqa: N802 - BaseHTTPRequestHandler naming
         parsed = urlparse(self.path)
@@ -463,13 +463,13 @@ class Handler(BaseHTTPRequestHandler):
             query = str(data.get("query") or "").strip()
             if not query or len(query) > 64:
                 self._send_json(400, {
-                    "error": "Isi ticker atau alamat mint dulu (maks 64 karakter).",
+                    "error": "Enter a ticker or mint address first (max 64 characters).",
                 })
                 return
             if not CHECK_LOCK.acquire(blocking=False):
                 self._send_json(409, {
-                    "error": "Satu pengecekan sedang berjalan. "
-                    "Tunggu sampai selesai.",
+                    "error": "A check is already running. "
+                    "Wait for it to finish.",
                 })
                 return
             job_id = uuid.uuid4().hex[:12]
@@ -496,8 +496,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/scout":
             if CHECK_LOCK.locked():
                 self._send_json(409, {
-                    "error": "Satu pengecekan sedang berjalan. "
-                    "Tunggu sampai selesai.",
+                    "error": "A check is already running. "
+                    "Wait for it to finish.",
                 })
                 return
             data = self._read_json()
@@ -513,8 +513,8 @@ class Handler(BaseHTTPRequestHandler):
                     "status": result.get("status"),
                     "pools": [],
                     "error": (
-                        "Endpoint new_pools mengembalikan HTTP %s. "
-                        "Coba lagi nanti." % result.get("status")
+                        "The new_pools endpoint returned HTTP %s. "
+                        "Try again later." % result.get("status")
                     ),
                 })
                 return
@@ -524,12 +524,12 @@ class Handler(BaseHTTPRequestHandler):
                 "fetched_at_utc": utcnow_iso(),
             })
             return
-        self._send_json(404, {"error": "rute tidak dikenal"})
+        self._send_json(404, {"error": "unknown route"})
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Argus Web UI: paste a ticker or contract address, click Cek.",
+        description="Argus Web UI: paste a ticker or contract address, click Check.",
     )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
@@ -539,7 +539,7 @@ def main():
         "Argus Web UI %s berjalan di http://%s:%d/ (Ctrl+C untuk berhenti)"
         % (__version__, args.host, args.port)
     )
-    print("Kunci Analyst aktif: %s" % ("ya" if key_active() else "tidak"))
+    print("Analyst key active: %s" % ("yes" if key_active() else "no"))
     try:
         server.serve_forever()
     except KeyboardInterrupt:
