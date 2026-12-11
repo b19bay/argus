@@ -440,12 +440,19 @@ def render_memo(report, calls):
             lines.append("  - `%s`: %s" % (
                 entry.get("address"), _fmt_num(entry.get("ui_amount"))))
         lines.append("  Note: %s" % report.holders.get("note", ""))
-        lines.append("  Source: Solana RPC getTokenLargestAccounts")
+        lines.append("  Source: %s" % (
+            report.holders.get("source")
+            or "Solana RPC getTokenLargestAccounts"))
     else:
         lines.append("- Top 10 holder share: tidak tersedia.")
         if report.holders_error:
             lines.append("  Reason: %s" % report.holders_error)
-    lines.append("- CoinGecko top holders: tidak tersedia via public API tanpa kunci.")
+    if (report.holders.get("source") or "").startswith("CoinGecko"):
+        lines.append(
+            "- CoinGecko top holders: used as the holder source in this run.")
+    else:
+        lines.append(
+            "- CoinGecko top holders: tidak tersedia via public API tanpa kunci.")
     gated_holders = (report.gated or {}).get("top_holders") or {}
     if gated_holders.get("status") is not None:
         lines.append("  The /tokens/{address}/top_holders endpoint returned HTTP %s" % (
@@ -576,7 +583,11 @@ def render_memo(report, calls):
     ))
     lines.append("- Solana RPC calls made: %s (failed: %s)" % (
         calls.get("rpc_made", 0), calls.get("rpc_failed", 0)))
-    lines.append("- Pacing: max 4 CoinGecko calls per minute, 15 s between calls.")
+    if calls.get("keyed"):
+        lines.append("- Pacing: 1 s between calls (Analyst Pro key, "
+                     "500 calls per minute limit).")
+    else:
+        lines.append("- Pacing: max 4 CoinGecko calls per minute, 15 s between calls.")
     lines.append("")
     lines.append("Data provided by CoinGecko.")
     lines.append("")

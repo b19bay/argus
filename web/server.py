@@ -331,6 +331,7 @@ def run_check_job(job_id, query):
             "rate_limit_hits": client.rate_limit_hits,
             "rpc_made": rpc.calls_made,
             "rpc_failed": rpc.calls_failed,
+            "keyed": bool(client.api_key),
         }
         if (
             not report.name

@@ -34,8 +34,10 @@ python -m agent SOL
 
 No key, no account, no `.env` file. The agent runs entirely on the
 CoinGecko public API (keyless) and the Solana public RPC. An optional
-`COINGECKO_API_KEY` env var (free demo key) unlocks the gated onchain
-endpoints; see `.env.example`. Never commit a real key.
+`COINGECKO_API_KEY` env var (Analyst plan Pro key, e.g. the hackathon
+key emailed after registering at the CoinGecko x Superteam form)
+switches the client to the Pro API (`pro-api.coingecko.com`) and
+unlocks the gated endpoints; see `.env.example`. Never commit a real key.
 
 ## Web UI
 
@@ -95,9 +97,12 @@ Quantus QTC (CAUTION 55, live mint authority found), Jupiter JUP
 
 ## How CoinGecko API is used
 
-Base URL: `https://api.coingecko.com/api/v3`, no key. Every endpoint
-below was verified against docs.coingecko.com and live from this VM
-on 8 Dec 2026. Full results in `evidence/endpoint-verification.md`
+Base URL keyless: `https://api.coingecko.com/api/v3`, no key. With
+`COINGECKO_API_KEY` set (Analyst plan Pro key), the client switches
+to `https://pro-api.coingecko.com/api/v3` with header
+`x-cg-pro-api-key`, which unlocks the endpoints that returned 401
+keyless. Every endpoint below was verified against
+docs.coingecko.com and live from this VM on 8 Dec 2026. Full results in `evidence/endpoint-verification.md`
 and `evidence/probe-2026-12-08.jsonl`; full inventory (every
 endpoint, plan, live status, and why the unused ones stay unused) in
 `API-MAXIMIZATION.md`.
@@ -117,17 +122,17 @@ endpoint, plan, live status, and why the unused ones stay unused) in
 | `GET /global` | whole-market 24h change, BTC dominance, fear and greed | 200 |
 | `GET /search/trending` | is the token trending in search | 200 |
 | `GET /coins/top_gainers_losers` | is the token in today's top 30 movers | 401, needs a key (attempted, recorded) |
-| `GET /coins/{id}/supply_breakdown` | labeled non-circulating wallets | 401, needs a key (key-only) |
-| `GET /coins/{id}/total_supply_chart?days=30` | total supply trend (minting evidence) | 401, needs a key (key-only) |
-| `GET /coins/{id}/circulating_supply_chart?days=30` | circulating supply trend | 401, needs a key (key-only) |
+| `GET /coins/{id}/supply_breakdown` | labeled non-circulating wallets | 401 keyless; 200 with the Analyst key |
+| `GET /coins/{id}/total_supply_chart?days=30` | total supply trend (minting evidence) | 401 keyless; 401 with the Analyst key too (Enterprise-only, error 10005) |
+| `GET /coins/{id}/circulating_supply_chart?days=30` | circulating supply trend | 401 keyless; 401 with the Analyst key too (Enterprise-only, error 10005) |
 | `GET /coins/list?include_platform=true` | fallback: mint address to coin id | 200 |
 | `GET /onchain/networks/solana/tokens/{address}` | onchain price, FDV, reserve, volume | 200 at 03:01 UTC, then 401 from 03:14 UTC onward |
-| `GET /onchain/.../tokens/{address}/info` | Token Info, GT scores, mint/freeze authority | 401, needs a key |
-| `GET /onchain/.../tokens/{address}/top_holders` | holder distribution | 401, needs a key |
-| `GET /onchain/.../tokens/{address}/pools` | top pools per token | 401, needs a key |
-| `GET /onchain/.../tokens/{address}/ohlcv/day` | DEX price history for unlisted tokens | 401, needs a key (key-only) |
-| `GET /onchain/.../tokens/{address}/top_traders` | top traders by realized PnL | 401, needs a key (key-only) |
-| `GET /onchain/.../pools/{pool}/liquidity_events` | liquidity add/remove on the top pool | 401, needs a key (key-only) |
+| `GET /onchain/.../tokens/{address}/info` | Token Info, GT scores, mint/freeze authority | 401 keyless; 200 with the Analyst key |
+| `GET /onchain/.../tokens/{address}/top_holders` | holder distribution | 401 keyless; 200 with the Analyst key (holder fallback source) |
+| `GET /onchain/.../tokens/{address}/pools` | top pools per token | 401 keyless; 200 with the Analyst key |
+| `GET /onchain/.../tokens/{address}/ohlcv/day` | DEX price history for unlisted tokens | 401 keyless; 200 with the Analyst key |
+| `GET /onchain/.../tokens/{address}/top_traders` | top traders by realized PnL | 401 keyless; 200 with the Analyst key (QTC), 404 for WSOL |
+| `GET /onchain/.../pools/{pool}/liquidity_events` | liquidity add/remove on the top pool | 401 keyless; 400 with the Analyst key (not tracked for this network/DEX) |
 | `GET /onchain/networks/solana/new_pools` | newest Solana pools (`--scout-new`) | 200 |
 | `GET /onchain/networks/solana/pools/{address}` | pool reserve | 401, needs a key |
 | `GET /onchain/.../pools/{pool}/ohlcv/{timeframe}` | pool OHLCV | 401, needs a key |
@@ -141,8 +146,13 @@ The 401s are endpoint policy, not a bug in this agent. The docs list
 those endpoints under "Demo / Keyless API", but live they answer
 `Requests without API key are not allowed for this endpoint`. The agent
 attempts the three most useful gated endpoints on every run
-(`/info`, `/top_holders`, `/pools`) and records the 401 in the memo,
-so a future demo key turns them into real data with no code change.
+(`/info`, `/top_holders`, `/pools`) and records the status in the memo.
+The Analyst (Pro) key arrived 11 Dec 2026: the client switches to
+`pro-api.coingecko.com` when `COINGECKO_API_KEY` is set, the gated
+endpoints return 200, and `/top_holders` now feeds the holder score
+when the RPC call fails (see "How Solana is used"). The two supply
+chart endpoints stay 401 even with the key: they are Enterprise-only.
+Keyed results, 11 Dec 2026: `evidence/keyed-test-2026-12-11.md`.
 The newer key-only endpoints (supply charts, supply breakdown, top
 traders, pool events, token OHLCV) are NOT attempted keyless: they
 were verified 401 on 8 Dec 2026, so re-probing them on every keyless
@@ -163,9 +173,9 @@ calls, honours `Retry-After` on HTTP 429 (waits 60 seconds, retries
 once), and caches every response for the run. Typical memo: 15
 CoinGecko calls over about 3.5 minutes keyless (13 on the address
 path), 0 rate limit hits in all test runs. With `COINGECKO_API_KEY`
-set, the interval drops to 1 second (demo plan: 100 calls per
-minute) and the key-only supply calls are added (about 16-17 calls
-total).
+set, the interval drops to 1 second (Analyst plan: 500 calls per
+minute; the client stays well under that) and the key-only supply
+calls are added (about 16-17 calls total).
 
 ## How Solana is used
 
@@ -180,15 +190,20 @@ independent second source for the security flags, next to CoinGecko.
 - `getTokenLargestAccounts` on the mint: top 10 holder share against
   total supply. Pool vaults are NOT stripped, because the per-pool
   endpoint is key-gated, so the share is an upper bound and the memo
-  says so.
+  says so. When the RPC call fails, the share comes from CoinGecko
+  `/top_holders` percentages instead (same upper-bound caveat: rank 1
+  is usually an LP pool).
 
 Two live quirks, both recorded in the memos and in `evidence/`:
 
 - `getTokenLargestAccounts` is heavily rate limited on the public RPC
   from this VM: HTTP 429 or dropped connections on every attempt in
   all test runs. The agent retries 3 times with growing gaps, then
-  marks holder concentration unknown. Holder data therefore caps the
-  score at 84 (no GO without it).
+  falls back to the CoinGecko `/top_holders` percentages when a key
+  is set. Without a key it still marks holder concentration unknown,
+  and holder data therefore caps the score at 84 (no GO without it).
+  With the Analyst key (11 Dec 2026) SOL has a holder share (59.7%)
+  and its first GO memo (90).
 - `getAccountInfo` on the Wrapped SOL mint reports supply `0`, while
   the same call on the USDC mint reports the correct supply. The agent
   notes the quirk and uses CoinGecko supply as the denominator when
@@ -244,9 +259,9 @@ LICENSE           MIT
 
 - Holder concentration is usually unknown keyless: CoinGecko
   `top_holders` needs a key and the public RPC rate limits
-  `getTokenLargestAccounts`. No memo in this repo has a holder share.
-  That is why none of the test memos scores above the 84 cap, and
-  most sit lower.
+  `getTokenLargestAccounts`. With the Analyst key (11 Dec 2026) the
+  keyed memos have a holder share (SOL 59.7% top 10, GO 90; QTC
+  72.1%, CAUTION 60), while keyless runs still cap at 84.
 - Per-pool liquidity is unavailable keyless: only the aggregate
   `total_reserve_in_usd` from the base token endpoint, and that
   endpoint itself flipped to 401 during testing. The venues data

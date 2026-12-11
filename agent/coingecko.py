@@ -1,4 +1,4 @@
-"""HTTP client for the CoinGecko public REST API (keyless by default).
+"""HTTP client for the CoinGecko REST API (keyless by default).
 
 Pacing rules (verified, see evidence/endpoint-verification.md):
 - Keyless public API allows about 5 calls per minute per shared IP.
@@ -7,10 +7,13 @@ Pacing rules (verified, see evidence/endpoint-verification.md):
 - On HTTP 429 it honours Retry-After (default 60 s) and retries once.
 - Every response is cached for the lifetime of one run, so a repeated
   URL is never fetched twice.
-- An optional COINGECKO_API_KEY env var (demo key) is sent as
-  x-cg-demo-api-key when present. No key is used in this build and no
-  key is stored anywhere in the repo. With a key the interval drops
-  to 1 s because the demo plan allows 100 calls per minute.
+- An optional COINGECKO_API_KEY env var (Analyst plan Pro key, e.g.
+  the hackathon key emailed 11 Dec 2026, access ends 31 Dec 2026)
+  switches the client to the Pro API at pro-api.coingecko.com and
+  sends it as x-cg-pro-api-key. With a key the interval drops to
+  1 s (Analyst plan allows 500 calls per minute; the client stays
+  well under that). No key is stored anywhere in the repo; the key
+  lives only in a local .env file (gitignored).
 """
 
 import json
@@ -21,6 +24,7 @@ import urllib.parse
 import urllib.request
 
 BASE_URL = "https://api.coingecko.com/api/v3"
+PRO_BASE_URL = "https://pro-api.coingecko.com/api/v3"
 KEYLESS_MIN_INTERVAL_S = 15.0
 KEYED_MIN_INTERVAL_S = 1.0
 REQUEST_TIMEOUT_S = 25
@@ -41,6 +45,10 @@ class CoinGeckoClient:
 
     def __init__(self, min_interval_s=None, timeout_s=REQUEST_TIMEOUT_S):
         self.api_key = os.environ.get("COINGECKO_API_KEY", "").strip() or None
+        # A key means the Pro API: the hackathon Analyst key is a Pro
+        # key (pro-api.coingecko.com, x-cg-pro-api-key). Keyless mode
+        # stays on the public API exactly as before.
+        self.base_url = PRO_BASE_URL if self.api_key else BASE_URL
         if min_interval_s is None:
             min_interval_s = (
                 KEYED_MIN_INTERVAL_S if self.api_key else KEYLESS_MIN_INTERVAL_S
@@ -56,10 +64,11 @@ class CoinGeckoClient:
     def _headers(self):
         headers = {
             "Accept": "application/json",
-            "User-Agent": "argus/0.1 (hackathon demo, keyless)",
+            "User-Agent": "argus/0.1 (hackathon demo%s)"
+            % ("; pro key" if self.api_key else ", keyless"),
         }
         if self.api_key:
-            headers["x-cg-demo-api-key"] = self.api_key
+            headers["x-cg-pro-api-key"] = self.api_key
         return headers
 
     def _pace(self):
@@ -75,7 +84,7 @@ class CoinGeckoClient:
         status instead of crashing the memo. Only a transport failure
         (no HTTP response) raises CoinGeckoError.
         """
-        url = BASE_URL + path
+        url = self.base_url + path
         if params:
             query = "&".join(
                 "%s=%s" % (k, urllib.parse.quote(str(v), safe=""))

@@ -105,9 +105,11 @@ def score_holders(top10_share_pct):
     """15 points: top 10 holder concentration (pool vaults not stripped).
 
     The share is computed from Solana RPC getTokenLargestAccounts
-    against total supply. Pool vaults are NOT stripped in this build
-    because the per-pool endpoint is key-gated (HTTP 401), so the
-    share is an upper bound and the memo says so.
+    against total supply, or from the CoinGecko /top_holders
+    percentages when the RPC call fails (key-gated endpoint, needs
+    COINGECKO_API_KEY). Pool vaults are NOT stripped in either case
+    (rank 1 is usually an LP pool), so the share is an upper bound
+    and the memo says so.
     """
     if top10_share_pct is None:
         return 0, ["top 10 holder share unknown"]

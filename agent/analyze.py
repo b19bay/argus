@@ -418,8 +418,8 @@ def probe_gated_onchain(client, report, mint_address):
     """Attempt the key-gated onchain endpoints and record the outcome.
 
     Live keyless tests return HTTP 401 for all three. The attempt is
-    kept because the endpoints are part of the memo spec, and a demo
-    key (COINGECKO_API_KEY) turns them into real data. A 401 is
+    kept because the endpoints are part of the memo spec, and an
+    Analyst Pro key (COINGECKO_API_KEY) turns them into real data. A 401 is
     recorded as unavailable with its status, never retried as if it
     were a rate limit.
     """
@@ -1185,6 +1185,69 @@ def _check_supply_mismatch(report):
             )
 
 
+def _holders_from_gated_top_holders(report):
+    """Fallback: holder share from CoinGecko /top_holders (key-gated).
+
+    The gated probe (probe_gated_onchain) stores the response in
+    report.gated["top_holders"]. The endpoint returns the top 10
+    holders with a ready-made "percentage" per holder, so no total
+    supply is needed to divide by. Used only when the Solana RPC
+    largest-accounts call fails or returns nothing (the public RPC
+    rate limits getTokenLargestAccounts from this VM). The
+    percentages include LP vaults (rank 1 is usually an LP pool),
+    so the share is still an upper bound, and the memo says so.
+    Returns True when report.holders was set from the gated data.
+    """
+    gated = (report.gated or {}).get("top_holders") or {}
+    if gated.get("status") != 200:
+        return False
+    data = (gated.get("data") or {}).get("data") or {}
+    holders = (data.get("attributes") or {}).get("holders") or []
+    top = []
+    share = 0.0
+    for entry in holders[:10]:
+        pct = _num(entry.get("percentage"))
+        amount = _num(entry.get("amount"))
+        if pct is None:
+            continue
+        share += pct
+        top.append({
+            "address": entry.get("address"),
+            "ui_amount": amount,
+            "label": entry.get("label"),
+        })
+    if not top:
+        return False
+    total = report.onchain.get("total_supply") or report.market.get(
+        "total_supply"
+    )
+    if report.onchain.get("total_supply"):
+        total_source = "CoinGecko onchain normalized_total_supply"
+    elif report.market.get("total_supply"):
+        total_source = "CoinGecko /coins market_data total_supply"
+    else:
+        total_source = "not needed: CoinGecko reports percentages directly"
+    note = (
+        "Share from CoinGecko top_holders percentages. LP vaults "
+        "are NOT stripped (rank 1 is usually an LP pool), so this "
+        "share is an upper bound."
+    )
+    if report.holders_error:
+        note += (
+            " Solana RPC largest accounts failed in this run, so this "
+            "endpoint was used instead."
+        )
+    report.holders = {
+        "top10_share_pct": share,
+        "top10": top,
+        "total_supply": total,
+        "total_supply_source": total_source,
+        "source": "CoinGecko /onchain top_holders (key-gated endpoint)",
+        "note": note,
+    }
+    return True
+
+
 def fetch_solana_rpc(rpc, report):
     """Mint info + largest accounts from the Solana public RPC."""
     mint = report.mint_address
@@ -1201,9 +1264,13 @@ def fetch_solana_rpc(rpc, report):
         accounts = rpc.get_largest_accounts(mint)
     except Exception as exc:  # noqa: BLE001 - reported, never fatal
         report.holders_error = str(exc)
+        if _holders_from_gated_top_holders(report):
+            return
         report.missing("Solana RPC largest accounts", str(exc))
         return
     if not accounts:
+        if _holders_from_gated_top_holders(report):
+            return
         report.missing("holder concentration", "largest accounts list empty")
         return
     decimals = None
@@ -1228,6 +1295,8 @@ def fetch_solana_rpc(rpc, report):
         total = report.market["total_supply"]
         total_source = "CoinGecko /coins market_data total_supply"
     if not total:
+        if _holders_from_gated_top_holders(report):
+            return
         report.missing(
             "holder concentration",
             "no usable total supply to divide largest accounts by",
@@ -1252,6 +1321,7 @@ def fetch_solana_rpc(rpc, report):
         "top10": top,
         "total_supply": total,
         "total_supply_source": total_source,
+        "source": "Solana RPC getTokenLargestAccounts",
         "note": "Pool vaults are NOT stripped: the per-pool endpoint is "
         "key-gated, so this share is an upper bound.",
     }

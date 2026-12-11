@@ -146,6 +146,7 @@ def main(argv=None):
         "rate_limit_hits": client.rate_limit_hits,
         "rpc_made": rpc.calls_made,
         "rpc_failed": rpc.calls_failed,
+        "keyed": bool(client.api_key),
     }
     text = render_memo(report, calls)
     if report.symbol:
